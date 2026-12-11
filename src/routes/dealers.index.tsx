@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Page, Grid } from "../components/site";
+import { Page, Grid, dealers } from "../components/site";
 
-export const Route = createFileRoute("/dealers")({
+export const Route = createFileRoute("/dealers/")({
   head: () => ({
     meta: [
       { title: "Dealer Network | Powerforce Energy Solution" },
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/dealers")({
 function DealersPage() {
   return (
     <Page title="Dealer Network" sub="Find a partner near you, or become one.">
-      <Grid items={["North India","West India","South India","East India"].map((r) => [r, "Regional partners"])} />
+      <Grid to="/dealers/$slug" items={dealers.map((r) => [r, "Regional partners"])} />
     </Page>
   );
 }

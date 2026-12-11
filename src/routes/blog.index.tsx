@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Page, Grid } from "../components/site";
+import { Page, Grid, posts } from "../components/site";
 
-export const Route = createFileRoute("/blog")({
+export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
       { title: "Blog | Powerforce Energy Solution" },
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/blog")({
 function BlogPage() {
   return (
     <Page title="Blog" sub="Technical articles and company updates.">
-      <Grid cols="md:grid-cols-3" items={[["How to choose the right UPS","Article"],["Extending battery life","Article"],["Why stabilizers matter","Article"]]} />
+      <Grid to="/blog/$slug" cols="md:grid-cols-3" items={posts.map((p) => [p, "Article"])} />
     </Page>
   );
 }

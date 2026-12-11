@@ -9,6 +9,9 @@ export const nav = [
 export const products = ["Hitachi UPS", "Online UPS", "Offline UPS", "Industrial UPS", "SMF Batteries", "Tubular Batteries", "Lithium Batteries", "Servo Stabilizers", "Inverters", "Solar Inverters", "Isolation Transformers", "Power Conditioners", "Battery Racks", "Industrial Power Lines"];
 export const solutions = [["Home & Office", "Silent, dependable backup for homes and workplaces."], ["Business / Commercial", "Scalable power for shops, hospitals and offices."], ["Data Center / Industrial", "Mission-critical uptime for heavy loads."]];
 export const services = ["UPS Maintenance Contracts", "Battery Monitoring", "Remote Monitoring", "UPS Hire", "Relocation & Disposal", "Installation", "Power Audits", "24/7 Breakdown Support"];
+export const dealers = ["North India", "West India", "South India", "East India"];
+export const posts = ["How to choose the right UPS", "Extending battery life", "Why stabilizers matter"];
+export const slugify = (t: string) => t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 export const card = "rounded-lg border bg-card p-6 shadow-sm";
 
 export function Header() {
@@ -53,12 +56,15 @@ export function Page({ title, sub, children }: { title: string; sub?: string; ch
   );
 }
 
-export function Grid({ items, cols = "sm:grid-cols-2 lg:grid-cols-4" }: { items: (string | string[])[]; cols?: string }) {
+export function Grid({ items, cols = "sm:grid-cols-2 lg:grid-cols-4", to }: { items: (string | string[])[]; cols?: string; to?: string }) {
   return (
     <div className={`grid gap-4 ${cols}`}>
       {items.map((it) => {
         const [t, d] = Array.isArray(it) ? it : [it];
-        return <div key={t} className={card}><div className="mb-3 h-1 w-8 rounded bg-primary" /><h3 className="font-semibold">{t}</h3>{d && <p className="mt-2 text-sm text-muted-foreground">{d}</p>}</div>;
+        const inner = <><div className="mb-3 h-1 w-8 rounded bg-primary" /><h3 className="font-semibold">{t}</h3>{d && <p className="mt-2 text-sm text-muted-foreground">{d}</p>}{to && <p className="mt-2 text-sm text-primary">Learn more →</p>}</>;
+        return to
+          ? <Link key={t} to={to as "/products/$slug"} params={{ slug: slugify(t) }} className={`${card} transition hover:border-primary`}>{inner}</Link>
+          : <div key={t} className={card}>{inner}</div>;
       })}
     </div>
   );

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Page, Grid, services } from "../components/site";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       { title: "Support & Services | Powerforce Energy Solution" },
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/services")({
 function ServicesPage() {
   return (
     <Page title="Support & Services" sub="Keeping your power systems healthy, all year round.">
-      <Grid items={services} />
+      <Grid to="/services/$slug" items={services} />
     </Page>
   );
 }
