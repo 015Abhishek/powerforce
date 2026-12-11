@@ -1,47 +1,88 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Page, card, slugify, products } from "../components/site";
-
-const items: string[] = products;
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Page, card, productDetails, products, slugify } from "../components/site";
 
 export const Route = createFileRoute("/products/$slug")({
-  loader: ({ params }) => {
-    const title = items.find((i) => slugify(i) === params.slug);
-    if (!title) throw notFound();
-    return { title };
+  head: ({ params }) => {
+    const title =
+      products.find((p) => slugify(p) === params.slug) ?? "Product Details";
+    return {
+      meta: [{ title: `${title} | Powerforce Energy Solution` }],
+    };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} | Powerforce Energy Solution` },
-          { name: "description", content: `${loaderData.title} from Powerforce Energy Solution Pvt. Ltd.` },
-          { property: "og:title", content: `${loaderData.title} | Powerforce Energy Solution` },
-        ]
-      : [{ title: "Not found | Powerforce" }, { name: "robots", content: "noindex" }],
-  }),
-  component: Detail,
-  notFoundComponent: () => (
-    <Page title="Page not found"><Link to="/products" className="text-primary">← Back</Link></Page>
-  ),
-  errorComponent: () => (
-    <Page title="Something went wrong"><Link to="/products" className="text-primary">← Back</Link></Page>
-  ),
+  component: ProductDetailPage,
 });
 
-function Detail() {
-  const { title } = Route.useLoaderData();
+function ProductDetailPage() {
+  const { slug } = Route.useParams();
+  const title = products.find((p) => slugify(p) === slug) ?? slug.replace(/-/g, " ");
+  const detail = productDetails[slug];
+
   return (
-    <Page title={title} sub="Product · Powerforce Energy Solution Pvt. Ltd.">
-      <div className="grid gap-8 md:grid-cols-[2fr_1fr]">
-        <div className="space-y-4 text-muted-foreground">
-          <div className="aspect-video rounded-lg bg-accent" />
-          <p>Detailed information about {title} will appear here: overview, key features, specifications and applications.</p>
+    <Page
+      title={title}
+      sub={detail?.summary ?? "Engineered power protection and backup solutions from Powerforce."}
+    >
+      <div className="mb-6">
+        <Link
+          to="/products"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to all products
+        </Link>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-3">
+        <div className={`${card} space-y-5 lg:col-span-2`}>
+          <img
+            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80"
+            alt={title}
+            className="h-60 w-full rounded-xl object-cover"
+          />
+          <div className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-primary">
+            {detail?.category ?? "Power Equipment"}
+          </div>
+          <h2 className="text-2xl font-bold text-foreground">Overview &amp; Applications</h2>
+          <p className="leading-relaxed text-muted-foreground">
+            {detail?.summary ??
+              `Powerforce supplies and supports ${title} configured to match your site's load profile and backup duration.`}
+          </p>
+          {detail?.applications && (
+            <div>
+              <h3 className="font-semibold text-foreground">Ideal Applications</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{detail.applications}</p>
+            </div>
+          )}
+          {detail?.highlights && (
+            <div>
+              <h3 className="font-semibold text-foreground">Key Highlights</h3>
+              <ul className="mt-2 space-y-2 text-sm text-muted-foreground">
+                {detail.highlights.map((h) => (
+                  <li key={h} className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
-        <aside className={card}>
-          <h3 className="font-semibold">Interested in {title}?</h3>
-          <p className="mt-2 text-sm text-muted-foreground">Our team will help you pick the right option.</p>
-          <Link to="/quote" className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Get a Quote</Link>
-          <Link to="/products" className="mt-4 block text-sm text-primary">← All products</Link>
-        </aside>
+
+        <div className={`${card} flex flex-col justify-between bg-emerald-50/50`}>
+          <div>
+            <h3 className="text-lg font-bold text-foreground">Need sizing or pricing?</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Share your kVA load and backup time requirements. Our engineers will recommend the
+              right {title} configuration.
+            </p>
+          </div>
+          <Link
+            to="/quote"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+          >
+            Request Quote <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </Page>
   );

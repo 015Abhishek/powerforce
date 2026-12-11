@@ -1,47 +1,50 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Page, card, slugify, services } from "../components/site";
-
-const items: string[] = services;
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Page, card, services, slugify } from "../components/site";
 
 export const Route = createFileRoute("/services/$slug")({
-  loader: ({ params }) => {
-    const title = items.find((i) => slugify(i) === params.slug);
-    if (!title) throw notFound();
-    return { title };
+  head: ({ params }) => {
+    const title = services.find((s) => slugify(s) === params.slug) ?? "Service Details";
+    return { meta: [{ title: `${title} | Powerforce Energy Solution` }] };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} | Powerforce Energy Solution` },
-          { name: "description", content: `${loaderData.title} from Powerforce Energy Solution Pvt. Ltd.` },
-          { property: "og:title", content: `${loaderData.title} | Powerforce Energy Solution` },
-        ]
-      : [{ title: "Not found | Powerforce" }, { name: "robots", content: "noindex" }],
-  }),
-  component: Detail,
-  notFoundComponent: () => (
-    <Page title="Page not found"><Link to="/services" className="text-primary">← Back</Link></Page>
-  ),
-  errorComponent: () => (
-    <Page title="Something went wrong"><Link to="/services" className="text-primary">← Back</Link></Page>
-  ),
+  component: ServiceDetailPage,
 });
 
-function Detail() {
-  const { title } = Route.useLoaderData();
+function ServiceDetailPage() {
+  const { slug } = Route.useParams();
+  const title = services.find((s) => slugify(s) === slug) ?? slug.replace(/-/g, " ");
+
   return (
-    <Page title={title} sub="Service · Powerforce Energy Solution Pvt. Ltd.">
-      <div className="grid gap-8 md:grid-cols-[2fr_1fr]">
-        <div className="space-y-4 text-muted-foreground">
-          <div className="aspect-video rounded-lg bg-accent" />
-          <p>Detailed information about {title} will appear here: overview, key features, specifications and applications.</p>
-        </div>
-        <aside className={card}>
-          <h3 className="font-semibold">Interested in {title}?</h3>
-          <p className="mt-2 text-sm text-muted-foreground">Our team will help you pick the right option.</p>
-          <Link to="/quote" className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Get a Quote</Link>
-          <Link to="/services" className="mt-4 block text-sm text-primary">← All services</Link>
-        </aside>
+    <Page
+      title={title}
+      sub="Lifecycle engineering, monitoring, and rapid-response support from Powerforce."
+    >
+      <div className="mb-6">
+        <Link
+          to="/services"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to all services
+        </Link>
+      </div>
+      <div className={`${card} max-w-3xl space-y-4`}>
+        <img
+          src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80"
+          alt={title}
+          className="h-60 w-full rounded-xl object-cover"
+        />
+        <h2 className="text-xl font-bold text-foreground">{title}</h2>
+        <p className="text-muted-foreground">
+          Our trained field engineers deliver {title.toLowerCase()} across Ahmedabad, Gujarat, and
+          pan-India client sites—helping maximize uptime, extend battery life, and prevent
+          unplanned outages.
+        </p>
+        <Link
+          to="/quote"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground"
+        >
+          Schedule Service <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </Page>
   );

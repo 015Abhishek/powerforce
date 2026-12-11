@@ -1,47 +1,44 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Page, card, slugify, dealers } from "../components/site";
-
-const items: string[] = dealers;
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Page, card, company, dealers, slugify } from "../components/site";
 
 export const Route = createFileRoute("/dealers/$slug")({
-  loader: ({ params }) => {
-    const title = items.find((i) => slugify(i) === params.slug);
-    if (!title) throw notFound();
-    return { title };
+  head: ({ params }) => {
+    const title = dealers.find((d) => slugify(d) === params.slug) ?? "Regional Dealers";
+    return { meta: [{ title: `${title} | Powerforce Energy Solution` }] };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} | Powerforce Energy Solution` },
-          { name: "description", content: `${loaderData.title} from Powerforce Energy Solution Pvt. Ltd.` },
-          { property: "og:title", content: `${loaderData.title} | Powerforce Energy Solution` },
-        ]
-      : [{ title: "Not found | Powerforce" }, { name: "robots", content: "noindex" }],
-  }),
-  component: Detail,
-  notFoundComponent: () => (
-    <Page title="Page not found"><Link to="/dealers" className="text-primary">← Back</Link></Page>
-  ),
-  errorComponent: () => (
-    <Page title="Something went wrong"><Link to="/dealers" className="text-primary">← Back</Link></Page>
-  ),
+  component: DealerDetailPage,
 });
 
-function Detail() {
-  const { title } = Route.useLoaderData();
+function DealerDetailPage() {
+  const { slug } = Route.useParams();
+  const title = dealers.find((d) => slugify(d) === slug) ?? slug.replace(/-/g, " ");
+
   return (
-    <Page title={title} sub="Dealer Region · Powerforce Energy Solution Pvt. Ltd.">
-      <div className="grid gap-8 md:grid-cols-[2fr_1fr]">
-        <div className="space-y-4 text-muted-foreground">
-          <div className="aspect-video rounded-lg bg-accent" />
-          <p>Detailed information about {title} will appear here: overview, key features, specifications and applications.</p>
-        </div>
-        <aside className={card}>
-          <h3 className="font-semibold">Interested in {title}?</h3>
-          <p className="mt-2 text-sm text-muted-foreground">Our team will help you pick the right option.</p>
-          <Link to="/quote" className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Get a Quote</Link>
-          <Link to="/dealers" className="mt-4 block text-sm text-primary">← All dealers</Link>
-        </aside>
+    <Page
+      title={`${title} Network`}
+      sub="Authorized sales, installation, and on-site service coordination."
+    >
+      <div className="mb-6">
+        <Link
+          to="/dealers"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to dealer network
+        </Link>
+      </div>
+      <div className={`${card} max-w-3xl space-y-4`}>
+        <h2 className="text-xl font-bold text-foreground">Connect with {title} Support</h2>
+        <p className="text-muted-foreground">
+          For dealership inquiries, regional distribution, or on-site service in {title}, reach out
+          to our Ahmedabad headquarters at {company.email} or call {company.phones[0]}.
+        </p>
+        <Link
+          to="/quote"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground"
+        >
+          Send Dealer Inquiry <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </Page>
   );

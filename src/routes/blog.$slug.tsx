@@ -1,48 +1,47 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Page, card, slugify, posts } from "../components/site";
-
-const items: string[] = posts;
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import { Page, card, posts, slugify } from "../components/site";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const title = items.find((i) => slugify(i) === params.slug);
-    if (!title) throw notFound();
-    return { title };
+  head: ({ params }) => {
+    const title = posts.find((p) => slugify(p) === params.slug) ?? "Article";
+    return {
+      meta: [
+        { title: `${title} | Powerforce Energy Solution` },
+        { name: "description", content: "Technical insights on UPS systems, batteries, and power quality." },
+      ],
+    };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} | Powerforce Energy Solution` },
-          { name: "description", content: `${loaderData.title} from Powerforce Energy Solution Pvt. Ltd.` },
-          { property: "og:title", content: `${loaderData.title} | Powerforce Energy Solution` },
-        ]
-      : [{ title: "Not found | Powerforce" }, { name: "robots", content: "noindex" }],
-  }),
-  component: Detail,
-  notFoundComponent: () => (
-    <Page title="Page not found"><Link to="/blog" className="text-primary">← Back</Link></Page>
-  ),
-  errorComponent: () => (
-    <Page title="Something went wrong"><Link to="/blog" className="text-primary">← Back</Link></Page>
-  ),
+  component: BlogDetailPage,
 });
 
-function Detail() {
-  const { title } = Route.useLoaderData();
+function BlogDetailPage() {
+  const { slug } = Route.useParams();
+  const title = posts.find((p) => slugify(p) === slug) ?? slug.replace(/-/g, " ");
+
   return (
-    <Page title={title} sub="Article · Powerforce Energy Solution Pvt. Ltd.">
-      <div className="grid gap-8 md:grid-cols-[2fr_1fr]">
-        <div className="space-y-4 text-muted-foreground">
-          <div className="aspect-video rounded-lg bg-accent" />
-          <p>Detailed information about {title} will appear here: overview, key features, specifications and applications.</p>
-        </div>
-        <aside className={card}>
-          <h3 className="font-semibold">Interested in {title}?</h3>
-          <p className="mt-2 text-sm text-muted-foreground">Our team will help you pick the right option.</p>
-          <Link to="/quote" className="mt-4 inline-block rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Get a Quote</Link>
-          <Link to="/blog" className="mt-4 block text-sm text-primary">← All blog</Link>
-        </aside>
+    <Page title={title} sub="Technical insights on UPS systems, batteries, and power quality.">
+      <div className="mb-6">
+        <Link
+          to="/blog"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to all articles
+        </Link>
       </div>
+      <article className={`${card} max-w-3xl space-y-4`}>
+        <img
+          src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80"
+          alt={title}
+          className="h-64 w-full rounded-xl object-cover"
+        />
+        <h2 className="text-2xl font-bold text-foreground">{title}</h2>
+        <p className="leading-relaxed text-muted-foreground">
+          Selecting and maintaining the right power-protection equipment—whether online UPS,
+          industrial batteries, or servo voltage stabilizers—directly impacts equipment lifespan
+          and uptime. Contact our Ahmedabad engineering team for site-specific sizing guidance.
+        </p>
+      </article>
     </Page>
   );
 }
