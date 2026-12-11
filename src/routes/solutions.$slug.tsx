@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Page, card, slugify, solutions } from "../components/site";
 
-const items: string[] = solutions.map((x) => x[0]);
+const items: string[] = solutions.map((x) => x[0] ?? "");
 
 export const Route = createFileRoute("/solutions/$slug")({
   loader: ({ params }) => {

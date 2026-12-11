@@ -63,7 +63,7 @@ export function Grid({ items, cols = "sm:grid-cols-2 lg:grid-cols-4", to }: { it
         const [t, d] = Array.isArray(it) ? it : [it];
         const inner = <><div className="mb-3 h-1 w-8 rounded bg-primary" /><h3 className="font-semibold">{t}</h3>{d && <p className="mt-2 text-sm text-muted-foreground">{d}</p>}{to && <p className="mt-2 text-sm text-primary">Learn more →</p>}</>;
         return to
-          ? <Link key={t} to={to as "/products/$slug"} params={{ slug: slugify(t) }} className={`${card} transition hover:border-primary`}>{inner}</Link>
+          ? <Link key={t} to={to as "/products/$slug"} params={{ slug: slugify(t ?? "") }} className={`${card} transition hover:border-primary`}>{inner}</Link>
           : <div key={t} className={card}>{inner}</div>;
       })}
     </div>
