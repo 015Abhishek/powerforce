@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
-import { Page, card, productDetails, products, slugify } from "../components/site";
+import { Page, card, productDetails, productImages, products, slugify } from "../components/site";
 
 export const Route = createFileRoute("/products/$slug")({
   head: ({ params }) => {
@@ -17,6 +17,7 @@ function ProductDetailPage() {
   const { slug } = Route.useParams();
   const title = products.find((p) => slugify(p) === slug) ?? slug.replace(/-/g, " ");
   const detail = productDetails[slug];
+  const image = productImages[slug] ?? "/products/online-ups.jpg";
 
   return (
     <Page
@@ -32,16 +33,13 @@ function ProductDetailPage() {
         </Link>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-3">
+      <div className="grid items-start gap-8 lg:grid-cols-3">
         <div className={`${card} space-y-5 lg:col-span-2`}>
           <img
-            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80"
+            src={image}
             alt={title}
-            className="h-60 w-full rounded-xl object-cover"
+            className="h-72 w-full rounded-xl bg-slate-100 object-contain p-2 md:h-80"
           />
-          <div className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-primary">
-            {detail?.category ?? "Power Equipment"}
-          </div>
           <h2 className="text-2xl font-bold text-foreground">Overview &amp; Applications</h2>
           <p className="leading-relaxed text-muted-foreground">
             {detail?.summary ??
@@ -82,6 +80,42 @@ function ProductDetailPage() {
           >
             Request Quote <ArrowRight className="h-4 w-4" />
           </Link>
+        </div>
+      </div>
+
+      {/* Related Products */}
+      <div className="mt-14">
+        <h2 className="text-2xl font-bold text-foreground">Related Products</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {products
+            .filter((p) => slugify(p) !== slug)
+            .slice(0, 4)
+            .map((p) => {
+              const pSlug = slugify(p);
+              const pImg = productImages[pSlug] ?? "/products/online-ups.jpg";
+              const pCat = productDetails[pSlug]?.category ?? "Power Equipment";
+              return (
+                <Link
+                  key={p}
+                  to="/products/$slug"
+                  params={{ slug: pSlug }}
+                  className={`${card} flex flex-col justify-between p-4`}
+                >
+                  <div>
+                    <img
+                      src={pImg}
+                      alt={p}
+                      loading="lazy"
+                      className="h-36 w-full rounded-xl bg-slate-100 object-contain p-2"
+                    />
+                    <h3 className="mt-3 font-semibold text-foreground">{p}</h3>
+                  </div>
+                  <p className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                    View product <ArrowRight className="h-3.5 w-3.5" />
+                  </p>
+                </Link>
+              );
+            })}
         </div>
       </div>
     </Page>

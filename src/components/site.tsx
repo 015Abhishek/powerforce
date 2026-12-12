@@ -1,6 +1,6 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Phone, Mail, MapPin, ArrowRight, Search, X, ChevronDown } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight, Search, X, ChevronDown, Menu } from "lucide-react";
 
 export const nav = [
   ["/about", "About"],
@@ -26,14 +26,16 @@ export const company = {
 
 export const brands = [
   "Hitachi / Hitachi Hi-Rel",
-  "APC",
-  "Schneider Electric",
-  "Vertiv",
+  "Vertiv (Liebert)",
+  "APC / Schneider Electric",
   "Exide",
   "Delta",
+  "BPE",
   "Comtech",
+  "Chloride",
   "Genus",
   "Luminous",
+  "Stallion",
 ];
 
 export const processSteps = [
@@ -82,15 +84,15 @@ export const productDetails: Record<
 > = {
   "hitachi-ups": {
     category: "UPS Systems",
-    summary: "High-reliability Hitachi / Hitachi Hi-Rel UPS systems for mission-critical commercial and industrial loads.",
+    summary: "Hitachi Hi-Rel & HM Series modular IT UPS systems for mission-critical commercial and enterprise data centres.",
     applications: "Data centres, hospitals, manufacturing plants, and enterprise IT.",
-    highlights: ["True online double-conversion", "High efficiency & low THD", "Scalable backup configurations"],
+    highlights: ["True double-conversion online topology", "IGBT-based design & DSP control", "Modular scalable backup configurations"],
   },
   "online-ups": {
     category: "UPS Systems",
-    summary: "Continuous double-conversion online UPS protecting sensitive servers, medical labs, and networks from all power disturbances.",
-    applications: "Servers, network closets, diagnostic labs, and POS networks.",
-    highlights: ["Zero transfer time", "Pure sine wave output", "Wide input voltage window"],
+    summary: "True double-conversion online UPS (1 kVA – 500 kVA, plus Vertiv Liebert ITA2 40 kVA, NXC10 60 kVA, Iton 200 kVA, HIPULSE-U 500 kVA, EXL S1 300–1200 kW, Trinergy Cube 150 kW–3.4 MW).",
+    applications: "Servers, network closets, diagnostic labs, POS networks, and enterprise data centres.",
+    highlights: ["1 kVA – 20 kVA (1-Ph/3-Ph) up to 3.4 MW", "IGBT-based with LCD fault-logging display", "Zero transfer time & pure sine wave output"],
   },
   "offline-ups": {
     category: "UPS Systems",
@@ -106,9 +108,9 @@ export const productDetails: Record<
   },
   "smf-batteries": {
     category: "Energy Storage",
-    summary: "Sealed Maintenance-Free (SMF/VRLA) batteries from leading brands including Exide, Hitachi, and Vertiv.",
-    applications: "UPS systems, telecom racks, and emergency lighting.",
-    highlights: ["Zero water top-up", "Spill-proof VRLA design", "Long float-service life"],
+    summary: "Sealed Maintenance-Free (SMF) VRLA batteries: Exide SMF (12V 7Ah, 18Ah, 26Ah, 32Ah, 65Ah), Exide PowerSafe Plus, Hitachi, Vertiv, and Chloride SafePower (7–12Ah) & Dragon (4–6Ah).",
+    applications: "UPS systems, telecom racks, data centres, and emergency lighting.",
+    highlights: ["High-discharge rate & rapid recharge", "Spill-proof VRLA design", "Long float-service cycle life"],
   },
   "tubular-batteries": {
     category: "Energy Storage",
@@ -124,15 +126,15 @@ export const productDetails: Record<
   },
   "servo-stabilizers": {
     category: "Power Conditioning",
-    summary: "Precision servo-controlled voltage stabilizers protecting sensitive machinery and electronics from sags and surges.",
-    applications: "Industrial machinery, medical imaging, commercial buildings.",
-    highlights: ["±1% output regulation", "Air & oil-cooled options", "Over/under-voltage cutoff"],
+    summary: "Comtech & Powerforce single-phase and three-phase servo & automatic voltage stabilizers (10 kVA to 500 kVA), balance and unbalance types.",
+    applications: "Industrial machinery, medical imaging, IT servers, and commercial buildings.",
+    highlights: ["Air-cooled & oil-cooled options (10–500 kVA)", "170V–270V (1-Ph) / 380V–440V (3-Ph) input", "Digital microprocessor controller"],
   },
   inverters: {
     category: "Backup Power",
-    summary: "Dependable home and office inverters (including Genus and Luminous lines) for uninterrupted daily operations.",
+    summary: "Pure sine wave inverters (1–5 kVA) from Genus & Luminous, plus Stallion DSP-based DC Battery Chargers.",
     applications: "Homes, clinics, retail shops, and small offices.",
-    highlights: ["Pure sine wave", "Smart battery charging", "Quiet operation"],
+    highlights: ["230V AC output, ~90% efficiency", "BIS compliant & DSP digital control", "Quiet pure sine wave operation"],
   },
   "solar-inverters": {
     category: "Backup Power",
@@ -216,9 +218,11 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const lastY = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const submenus: Record<string, { label: string; to: string; slug: string }[]> = {
     "/products": products.map((p) => ({ label: p, to: "/products/$slug", slug: slugify(p) })),
@@ -259,11 +263,11 @@ export function Header() {
       className={`fixed inset-x-0 top-0 z-30 bg-transparent transition-transform duration-300 ${visible ? "translate-y-0" : "-translate-y-full"
         }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-3.5">
+      <div className="flex w-full items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
         <Link
           to="/"
           aria-label="Powerforce Home"
-          className={`shrink-0 transition-all duration-300 ${
+          className={`shrink-0 transition-all duration-300 sm:ml-14 ${
             scrolled
               ? "rounded-full bg-white/45 px-4 py-1.5 shadow-sm ring-1 ring-slate-900/10 backdrop-blur-lg"
               : "bg-transparent px-0 py-1.5"
@@ -273,10 +277,11 @@ export function Header() {
         </Link>
 
         {/* Center pill nav with dot separators + dropdowns */}
-        <nav className="hidden items-center gap-3 rounded-full bg-white/95 px-7 py-3 text-[15px] font-medium text-slate-800 shadow-md ring-1 ring-slate-900/10 backdrop-blur-md lg:flex">
+        <nav className="hidden items-center gap-3 rounded-full bg-white/95 px-7 py-3 text-[15px] font-medium text-slate-800 shadow-md ring-1 ring-slate-900/10 backdrop-blur-md lg:ml-auto lg:flex">
           {nav.map(([to, n], idx) => {
             const items = submenus[to];
             const isOpen = openMenu === to;
+            const isCurrent = pathname === to || pathname.startsWith(`${to}/`);
             return (
               <div key={to} className="relative flex items-center gap-3">
                 {idx > 0 && <span className="h-1.5 w-1.5 rounded-full bg-slate-300" aria-hidden="true" />}
@@ -284,7 +289,9 @@ export function Header() {
                   <button
                     type="button"
                     onClick={() => setOpenMenu(isOpen ? null : to)}
-                    className="inline-flex items-center gap-1 whitespace-nowrap text-slate-800"
+                    className={`inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
+                      isOpen || isCurrent ? "font-semibold text-primary" : "text-slate-800"
+                    }`}
                   >
                     <span>{n}</span>
                     <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
@@ -293,8 +300,9 @@ export function Header() {
                   <Link
                     to={to}
                     onClick={() => setOpenMenu(null)}
-                    className="whitespace-nowrap text-slate-800"
-                    activeProps={{ className: "font-semibold text-primary" }}
+                    className={`whitespace-nowrap transition-colors ${
+                      isCurrent ? "font-semibold text-primary" : "text-slate-800"
+                    }`}
                   >
                     {n}
                   </Link>
@@ -342,7 +350,7 @@ export function Header() {
                 }}
                 className="flex items-center gap-2 rounded-full bg-white/95 px-4 py-3 shadow-md ring-1 ring-slate-900/10 backdrop-blur-md"
               >
-                <Search className="h-4.5 w-4.5 shrink-0 text-slate-500" />
+                <Search className="h-4.5 w-4.5 shrink-0 text-primary" />
                 <input
                   ref={inputRef}
                   type="text"
@@ -394,29 +402,51 @@ export function Header() {
           )}
           <Link
             to="/quote"
-            className="inline-flex items-center gap-2.5 rounded-full bg-white/95 py-2 pr-5 pl-2 text-[15px] font-semibold text-primary shadow-md ring-1 ring-primary/25 backdrop-blur-md"
+            className="hidden items-center gap-2.5 rounded-full bg-white/95 py-2 pr-5 pl-2 text-[15px] font-semibold text-primary shadow-md ring-1 ring-primary/25 backdrop-blur-md sm:inline-flex"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <ArrowRight className="h-4 w-4" />
             </span>
             <span>Get a Quote</span>
           </Link>
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            onClick={() => setMobileOpen((o) => !o)}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-slate-800 shadow-md ring-1 ring-slate-900/10 backdrop-blur-md lg:hidden"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile horizontal pill nav */}
-      <nav className="flex gap-2 overflow-x-auto px-6 pb-3 text-sm font-medium text-slate-700 lg:hidden">
-        {nav.map(([to, n]) => (
+      {/* Mobile 3-line dropdown menu */}
+      {mobileOpen && (
+        <nav className="mx-4 mb-3 flex flex-col gap-1 rounded-2xl border bg-white/95 p-3 text-sm font-medium text-slate-800 shadow-lg backdrop-blur-md lg:hidden">
+          {nav.map(([to, n]) => {
+            const isCurrent = pathname === to || pathname.startsWith(`${to}/`);
+            return (
+              <Link
+                key={to}
+                to={to}
+                onClick={() => setMobileOpen(false)}
+                className={`rounded-xl px-4 py-2.5 ${
+                  isCurrent ? "bg-sky-50 font-semibold text-primary" : "text-slate-700"
+                }`}
+              >
+                {n}
+              </Link>
+            );
+          })}
           <Link
-            key={to}
-            to={to}
-            className="shrink-0 rounded-full bg-slate-100/90 px-3.5 py-1.5"
-            activeProps={{ className: "bg-sky-50 font-semibold text-primary" }}
+            to="/quote"
+            onClick={() => setMobileOpen(false)}
+            className="mt-1 rounded-xl bg-primary px-4 py-2.5 text-center font-semibold text-primary-foreground sm:hidden"
           >
-            {n}
+            Get a Quote
           </Link>
-        ))}
-      </nav>
+        </nav>
+      )}
     </header>
   );
 }
@@ -472,7 +502,7 @@ export function Footer() {
 export function Page({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
   return (
     <>
-      <section className="border-b bg-gradient-to-br from-sky-50 via-blue-50/40 to-white px-6 pt-28 pb-16">
+      <section className="border-b bg-gradient-to-br from-sky-50 via-blue-50/40 to-white px-6 pt-44 pb-16">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">{title}</h1>
           {sub && <p className="mt-3 max-w-2xl text-base text-muted-foreground md:text-lg">{sub}</p>}
@@ -484,6 +514,23 @@ export function Page({ title, sub, children }: { title: string; sub?: string; ch
     </>
   );
 }
+
+export const productImages: Record<string, string> = {
+  "hitachi-ups": "/products/hitachi-ups.jpg",
+  "online-ups": "/products/online-ups.jpg",
+  "offline-ups": "/products/offline-ups.jpg",
+  "industrial-ups": "/products/industrial-ups.jpg",
+  "smf-batteries": "/products/smf-batteries.jpg",
+  "tubular-batteries": "/products/tubular-batteries.jpg",
+  "lithium-batteries": "/products/lithium-batteries.jpg",
+  "servo-stabilizers": "/products/servo-stabilizers.jpg",
+  inverters: "/products/inverters.jpg",
+  "solar-inverters": "/products/solar-inverters.jpg",
+  "isolation-transformers": "/products/isolation-transformers.jpg",
+  "power-conditioners": "/products/isolation-transformers.jpg",
+  "battery-racks": "/products/battery-racks.jpg",
+  "industrial-power-lines": "/products/industrial-power-lines.jpg",
+};
 
 export function Grid({
   items,
