@@ -14,7 +14,19 @@ import {
   Star,
   Zap,
 } from "lucide-react";
-import { brands, card, nav, processSteps } from "../components/site";
+import {
+  brands,
+  card,
+  nav,
+  processSteps,
+  products,
+  productDetails,
+  productImages,
+  services,
+  serviceDetails,
+  serviceImages,
+  slugify,
+} from "../components/site";
 
 function ProcessTimeline() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -480,27 +492,6 @@ function Index() {
         </div>
       </section>
 
-      {/* Featured Products & Solutions */}
-      <section className="px-6 py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-3xl font-bold text-foreground">Core Equipment &amp; Solutions</h2>
-              <p className="mt-2 text-muted-foreground">
-                Engineered power-backup and conditioning systems for homes, offices, and industry.
-              </p>
-            </div>
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
-            >
-              View all 14 products <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <PortfolioCards />
-        </div>
-      </section>
-
       {/* Brands Marquee (Right-to-Left) */}
       <section className="border-t bg-muted/20 py-16">
         <div className="mx-auto max-w-6xl px-6">
@@ -508,26 +499,134 @@ function Index() {
             Equipment &amp; Technology Brands We Supply &amp; Support
           </p>
         </div>
-        <div className="relative mt-10 overflow-hidden">
+        <div className="relative mt-10 overflow-hidden py-4">
           <div className="animate-marquee flex w-max items-center gap-16 whitespace-nowrap px-8">
             {[...brands, ...brands].map((b, i) => {
-              const initials = b
-                .split(/[\s/()]+/)
-                .filter(Boolean)
-                .slice(0, 2)
-                .map((w) => w[0])
-                .join("")
-                .toUpperCase();
+              const brandLogos: Record<string, { src: string; scale?: string }> = {
+                "Hitachi / Hitachi Hi-Rel": { src: "/logo/hitachi.png", scale: "scale-95" },
+                "Vertiv (Liebert)": { src: "/logo/virtiv.png", scale: "scale-110" },
+                "APC / Schneider Electric": { src: "/logo/APC.png", scale: "scale-125" },
+                Exide: { src: "/logo/exide.png", scale: "scale-125" },
+                Delta: { src: "/logo/delta.png", scale: "scale-110" },
+                BPE: { src: "/logo/BPE.png", scale: "scale-110" },
+                Comtech: { src: "/logo/comptech.png", scale: "scale-105" },
+                Chloride: { src: "/logo/Chloride.png", scale: "scale-150" },
+                Genus: { src: "/logo/genus.png", scale: "scale-90" },
+                Luminous: { src: "/logo/luminous.png", scale: "scale-105" },
+                Stallion: { src: "/logo/stallion.png", scale: "scale-105" },
+              };
+              const logo = brandLogos[b];
               return (
                 <div
                   key={`${b}-${i}`}
-                  className="flex items-center gap-3.5 text-slate-600 opacity-85"
+                  className="flex items-center gap-3.5 text-slate-600 opacity-90"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-slate-400/70 text-xs font-bold tracking-tight text-slate-700">
-                    {initials}
-                  </span>
-                  <span className="text-lg font-semibold tracking-tight text-slate-700">{b}</span>
+                  {logo ? (
+                    <div className="flex h-24 w-52 items-center justify-center p-2">
+                      <img
+                        src={logo.src}
+                        alt={b}
+                        className={`max-h-full max-w-full object-contain mix-blend-multiply brightness-110 contrast-125 drop-shadow-[0_0_1px_rgba(0,0,0,0.9)] ${logo.scale ?? ""}`}
+                      />
+                    </div>
+                  ) : (
+                    <span className="text-lg font-semibold tracking-tight text-slate-700">{b}</span>
+                  )}
                 </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-bold text-foreground">Featured Products</h2>
+              <p className="mt-2 text-muted-foreground">
+                Reliable power-backup and conditioning equipment for every scale.
+              </p>
+            </div>
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+            >
+              All Products <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {products.slice(0, 4).map((item) => {
+              const slug = slugify(item);
+              const img = productImages[slug] ?? "/products/online-ups.jpg";
+              const summary =
+                productDetails[slug]?.summary ??
+                "Reliable power-backup and conditioning equipment from Powerforce.";
+              return (
+                <Link
+                  key={item}
+                  to="/products/$slug"
+                  params={{ slug }}
+                  className={`${card} animate-fade-up flex flex-col justify-between p-5`}
+                >
+                  <div>
+                    <div className="mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-50">
+                      <img src={img} alt={item} className="h-full w-full object-contain p-2" />
+                    </div>
+                    <h3 className="font-semibold text-foreground">{item}</h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      {summary}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Services */}
+      <section className="border-t bg-muted/10 px-6 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-bold text-foreground">Featured Services</h2>
+              <p className="mt-2 text-muted-foreground">
+                Lifecycle engineering, monitoring, and 24/7 breakdown support.
+              </p>
+            </div>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+            >
+              All Services <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {services.slice(0, 4).map((item) => {
+              const slug = slugify(item);
+              const img = serviceImages[slug] ?? "/services/ups-maintenance-contracts.jpg";
+              const summary =
+                serviceDetails[slug]?.summary ??
+                "End-to-end UPS, battery, and power-infrastructure support from Powerforce.";
+              return (
+                <Link
+                  key={item}
+                  to="/services/$slug"
+                  params={{ slug }}
+                  className={`${card} animate-fade-up flex flex-col justify-between p-5`}
+                >
+                  <div>
+                    <div className="mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-50">
+                      <img src={img} alt={item} className="h-full w-full object-cover" />
+                    </div>
+                    <h3 className="font-semibold text-foreground">{item}</h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      {summary}
+                    </p>
+                  </div>
+                </Link>
               );
             })}
           </div>

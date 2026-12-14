@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.powerforceindia.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://www.powerforceindia.com/about</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products</loc><priority>0.9</priority></url>
+  <url><loc>https://www.powerforceindia.com/solutions</loc><priority>0.9</priority></url>
+  <url><loc>https://www.powerforceindia.com/services</loc><priority>0.9</priority></url>
+  <url><loc>https://www.powerforceindia.com/dealers</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/manufacturing</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/gallery</loc><priority>0.7</priority></url>
+  <url><loc>https://www.powerforceindia.com/blog</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/quote</loc><priority>0.9</priority></url>
+  <url><loc>https://www.powerforceindia.com/privacy</loc><priority>0.3</priority></url>
+  <url><loc>https://www.powerforceindia.com/terms</loc><priority>0.3</priority></url>
+
+  <!-- Products -->
+  <url><loc>https://www.powerforceindia.com/products/hitachi-ups</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/online-ups</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/offline-ups</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/industrial-ups</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/smf-batteries</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/tubular-batteries</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/lithium-batteries</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/servo-stabilizers</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/inverters</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/solar-inverters</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/isolation-transformers</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/power-conditioners</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/battery-racks</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/products/industrial-power-lines</loc><priority>0.8</priority></url>
+
+  <!-- Solutions -->
+  <url><loc>https://www.powerforceindia.com/solutions/home-office</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/solutions/business-commercial</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/solutions/data-center-industrial</loc><priority>0.8</priority></url>
+
+  <!-- Services -->
+  <url><loc>https://www.powerforceindia.com/services/ups-maintenance-contracts</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/services/battery-monitoring</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/services/remote-monitoring</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/services/ups-hire</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/services/relocation-disposal</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/services/installation</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/services/power-audits</loc><priority>0.8</priority></url>
+  <url><loc>https://www.powerforceindia.com/services/24-7-breakdown-support</loc><priority>0.8</priority></url>
+
+  <!-- Blog -->
+  <url><loc>https://www.powerforceindia.com/blog/how-to-choose-the-right-ups</loc><priority>0.7</priority></url>
+  <url><loc>https://www.powerforceindia.com/blog/extending-battery-life</loc><priority>0.7</priority></url>
+  <url><loc>https://www.powerforceindia.com/blog/why-stabilizers-matter</loc><priority>0.7</priority></url>
+</urlset>

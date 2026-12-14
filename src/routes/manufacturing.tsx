@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Cpu, ShieldCheck, Wrench } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { CheckCircle2, Cpu, ShieldCheck, Wrench } from "lucide-react";
 import { Page, card } from "../components/site";
 
 export const Route = createFileRoute("/manufacturing")({
@@ -75,20 +75,6 @@ function ManufacturingPage() {
         ))}
       </div>
 
-      <div className={`${card} mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center`}>
-        <div>
-          <h3 className="text-lg font-bold text-foreground">Need Custom Panels or Battery Racks?</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Share your dimensions, kVA rating, or single-line diagram for a tailored fabrication quote.
-          </p>
-        </div>
-        <Link
-          to="/quote"
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground"
-        >
-          Request Engineering Quote <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
     </Page>
   );
 }

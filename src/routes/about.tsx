@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import {
   Page,
   card,
   company,
   processSteps,
-  brands,
   products,
   productDetails,
   productImages,
@@ -175,20 +174,6 @@ function AboutPage() {
         </div>
       </div>
 
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-emerald-50/60 p-8">
-        <div>
-          <h3 className="text-xl font-bold text-foreground">
-            Brands We Supply &amp; Support
-          </h3>
-          <p className="mt-1 text-sm text-muted-foreground">{brands.join(" · ")}</p>
-        </div>
-        <Link
-          to="/quote"
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
-        >
-          Request a Consultation <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
     </Page>
   );
 }

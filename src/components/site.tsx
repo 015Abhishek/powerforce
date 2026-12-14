@@ -228,8 +228,6 @@ export function Header() {
     "/products": products.map((p) => ({ label: p, to: "/products/$slug", slug: slugify(p) })),
     "/solutions": solutions.map(([t]) => ({ label: t, to: "/solutions/$slug", slug: slugify(t) })),
     "/services": services.map((s) => ({ label: s, to: "/services/$slug", slug: slugify(s) })),
-    "/dealers": dealers.map((d) => ({ label: d, to: "/dealers/$slug", slug: slugify(d) })),
-    "/blog": posts.map((p) => ({ label: p, to: "/blog/$slug", slug: slugify(p) })),
   };
 
   const matches = query.trim()
@@ -282,16 +280,20 @@ export function Header() {
             const isOpen = openMenu === to;
             const isCurrent = pathname === to || pathname.startsWith(`${to}/`);
             return (
-              <div key={to} className="relative flex items-center gap-3">
+              <div
+                key={to}
+                className="relative flex items-center gap-3"
+                onMouseEnter={() => items && setOpenMenu(to)}
+                onMouseLeave={() => items && setOpenMenu(null)}
+              >
                 {idx > 0 && <span className="h-1.5 w-1.5 rounded-full bg-slate-300" aria-hidden="true" />}
                 {items ? (
                   <div className="inline-flex items-center gap-0.5">
                     <Link
                       to={to}
                       onClick={() => setOpenMenu(null)}
-                      className={`whitespace-nowrap transition-colors ${
-                        isOpen || isCurrent ? "font-semibold text-primary" : "text-slate-800"
-                      }`}
+                      className={`whitespace-nowrap transition-colors ${isOpen || isCurrent ? "font-semibold text-primary" : "text-slate-800"
+                        }`}
                     >
                       {n}
                     </Link>
@@ -299,9 +301,8 @@ export function Header() {
                       type="button"
                       onClick={() => setOpenMenu(isOpen ? null : to)}
                       aria-label={`Toggle ${n} menu`}
-                      className={`inline-flex items-center p-0.5 transition-colors ${
-                        isOpen || isCurrent ? "text-primary" : "text-slate-800"
-                      }`}
+                      className={`inline-flex items-center p-0.5 transition-colors ${isOpen || isCurrent ? "text-primary" : "text-slate-800"
+                        }`}
                     >
                       <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                     </button>
@@ -317,30 +318,31 @@ export function Header() {
                   </Link>
                 )}
                 {items && isOpen && (
-                  <div
-                    className={`absolute top-full left-0 z-40 mt-4 rounded-2xl border bg-white/95 py-2 shadow-lg backdrop-blur-md ${
-                      items.length > 7 ? "w-[26rem]" : "w-60"
-                    }`}
-                  >
-                    <Link
-                      to={to}
-                      onClick={() => setOpenMenu(null)}
-                      className="block border-b px-4 py-2 text-xs font-semibold uppercase tracking-wider text-primary"
+                  <div className="absolute top-full left-0 z-40 pt-3">
+                    <div
+                      className={`rounded-2xl border bg-white/95 py-2 shadow-lg backdrop-blur-md ${items.length > 7 ? "w-[26rem]" : "w-60"
+                        }`}
                     >
-                      All {n} →
-                    </Link>
-                    <div className={items.length > 7 ? "grid grid-cols-2 gap-x-2" : ""}>
-                      {items.map((item) => (
-                        <Link
-                          key={item.slug}
-                          to={item.to as "/products/$slug"}
-                          params={{ slug: item.slug }}
-                          onClick={() => setOpenMenu(null)}
-                          className="block px-4 py-2 text-sm text-slate-700"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
+                      <Link
+                        to={to}
+                        onClick={() => setOpenMenu(null)}
+                        className="block border-b px-4 py-2 text-xs font-semibold uppercase tracking-wider text-primary"
+                      >
+                        All {n} →
+                      </Link>
+                      <div className={items.length > 7 ? "grid grid-cols-2 gap-x-2" : ""}>
+                        {items.map((item) => (
+                          <Link
+                            key={item.slug}
+                            to={item.to as "/products/$slug"}
+                            params={{ slug: item.slug }}
+                            onClick={() => setOpenMenu(null)}
+                            className="block px-4 py-2 text-sm text-slate-700"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 )}
@@ -466,55 +468,91 @@ export function Header() {
 }
 
 export function Footer() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isDetailSlug = /^\/(products|services|solutions|dealers|blog)\/[^/]+$/.test(pathname);
+
   return (
-    <footer className="relative border-t bg-gradient-to-b from-slate-900 to-slate-950 px-6 py-14 text-sm text-slate-200">
-      <div className="mb-6 xl:mb-0 xl:absolute xl:top-14 xl:left-12">
-        <div className="inline-block rounded-xl bg-white/95 px-3 py-1.5 shadow-sm">
-          <BrandLogo />
-        </div>
-      </div>
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
-        <div>
-          <div className="text-base font-bold text-white">{company.name}</div>
-          <p className="mt-3 leading-relaxed text-slate-300">
-            Power-backup, power-quality, and electrical-infrastructure solutions for residential,
-            commercial, industrial, and data-centre environments.
-          </p>
-        </div>
-        <div className="space-y-2.5 text-slate-300">
-          <div className="font-semibold text-white">Contact Us</div>
-          <div className="flex items-start gap-2">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
-            <span>{company.address}</span>
+    <>
+      {pathname !== "/quote" && !isDetailSlug && (
+        <section className="border-t bg-slate-50/70 px-6 py-12">
+          <div className={`${card} mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center`}>
+            <div>
+              <h3 className="text-lg font-bold text-foreground">
+                Need a Tailored Power Backup or Engineering Quote?
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Share your kVA requirement, backup runtime, or site details for a fast response from our team.
+              </p>
+            </div>
+            <Link
+              to="/quote"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground"
+            >
+              Get a Quote <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <div className="flex items-center gap-2">
-            <Phone className="h-4 w-4 shrink-0 text-sky-400" />
-            <span>{company.phones.join(" · ")}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Mail className="h-4 w-4 shrink-0 text-sky-400" />
-            <span>{company.email}</span>
+        </section>
+      )}
+      <footer className="relative border-t bg-gradient-to-b from-slate-900 to-slate-950 px-6 py-14 text-sm text-slate-200">
+        <div className="mb-6 ml-5 xl:mb-0 xl:ml-0 xl:absolute xl:top-14 xl:left-16">
+          <div className="inline-block rounded-xl bg-white/95 px-3 py-1.5 shadow-sm">
+            <BrandLogo />
           </div>
         </div>
-        <div className="space-y-2.5">
-          <div className="font-semibold text-white">Quick Links</div>
-          <div className="grid grid-cols-2 gap-2 text-slate-300">
-            <Link to="/about" className="hover:text-white">About</Link>
-            <Link to="/products" className="hover:text-white">Products</Link>
-            <Link to="/solutions" className="hover:text-white">Solutions</Link>
-            <Link to="/services" className="hover:text-white">Services</Link>
-            <Link to="/dealers" className="hover:text-white">Dealers</Link>
-            <Link to="/quote" className="hover:text-white">Get a Quote</Link>
-            <Link to="/privacy" className="hover:text-white">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white">Terms & Conditions</Link>
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
+          <div>
+            <div className="text-base font-bold text-white">{company.name}</div>
+            <p className="mt-3 leading-relaxed text-slate-300">
+              Power-backup, power-quality, and electrical-infrastructure solutions for residential,
+              commercial, industrial, and data-centre environments.
+            </p>
+          </div>
+          <div className="space-y-2.5 text-slate-300">
+            <div className="font-semibold text-white">Contact Us</div>
+            <div className="flex items-start gap-2">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+              <span>{company.address}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Phone className="h-4 w-4 shrink-0 text-sky-400" />
+              <span>{company.phones.join(" · ")}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Mail className="h-4 w-4 shrink-0 text-sky-400" />
+              <span>{company.email}</span>
+            </div>
+          </div>
+          <div className="space-y-2.5">
+            <div className="font-semibold text-white">Quick Links</div>
+            <div className="grid grid-cols-2 gap-2 text-slate-300">
+              <Link to="/about" className="hover:text-white">About</Link>
+              <Link to="/products" className="hover:text-white">Products</Link>
+              <Link to="/solutions" className="hover:text-white">Solutions</Link>
+              <Link to="/services" className="hover:text-white">Services</Link>
+              <Link to="/dealers" className="hover:text-white">Dealers</Link>
+              <Link to="/quote" className="hover:text-white">Get a Quote</Link>
+              <Link to="/privacy" className="hover:text-white">Privacy Policy</Link>
+              <Link to="/terms" className="hover:text-white">Terms & Conditions</Link>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="mx-auto mt-10 flex max-w-6xl flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400">
-        <div>© {new Date().getFullYear()} {company.name} · {company.domain}</div>
-        <div>Incorporated {company.incorporated} · Ahmedabad, Gujarat, India</div>
-      </div>
-    </footer>
+        <div className="mx-auto mt-10 flex max-w-6xl flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400">
+          <div>© {new Date().getFullYear()} {company.name} · {company.domain}</div>
+          <div>Incorporated {company.incorporated} · Ahmedabad, Gujarat, India</div>
+        </div>
+        <div className="mx-auto mt-3 max-w-6xl text-xs text-slate-400">
+          This Website is designed and developed by{" "}
+          <a
+            href="https://www.gandhimediasolutions.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-200 underline-offset-4 hover:text-white hover:underline"
+          >
+            Gandhi Media Solution
+          </a>
+        </div>
+      </footer>
+    </>
   );
 }
 
