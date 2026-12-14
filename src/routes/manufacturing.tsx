@@ -53,19 +53,19 @@ function ManufacturingPage() {
       title="Manufacturing & Engineering"
       sub="Custom-built battery racks, electrical panels, and rigorously tested power-conditioning systems."
     >
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-7 md:grid-cols-3">
         {pillars.map(({ icon: Icon, title, desc, points }) => (
-          <div key={title} className={`${card} animate-fade-up flex flex-col justify-between`}>
+          <div key={title} className={`${card} animate-fade-up flex flex-col justify-between p-7`}>
             <div>
-              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Icon className="h-5 w-5" />
               </div>
-              <h2 className="text-lg font-bold text-foreground">{title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
-              <ul className="mt-4 space-y-2">
+              <h2 className="text-xl font-bold text-foreground">{title}</h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+              <ul className="mt-5 space-y-2.5 border-t pt-5">
                 {points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2 text-xs text-muted-foreground">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                  <li key={pt} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <span>{pt}</span>
                   </li>
                 ))}

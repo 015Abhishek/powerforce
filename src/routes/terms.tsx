@@ -16,19 +16,19 @@ export const Route = createFileRoute("/terms")({
 const sections = [
   {
     title: "1. Acceptance of Terms",
-    body: `By accessing this website, you agree to comply with these Terms & Conditions. This site is operated by ${company.name}, headquartered in Ahmedabad, Gujarat.`,
+    body: `By accessing www.powerforceindia.com, you agree to comply with these Terms & Conditions. This site is operated by ${company.name}, headquartered in Ahmedabad, Gujarat.`,
   },
   {
     title: "2. Product Specifications & Quotations",
-    body: "Product descriptions, kVA ratings, and technical specifications shown on this website are for general reference. Final equipment sizing, pricing, delivery timelines, and warranty terms are governed by the formal written quotation issued by Powerforce.",
+    body: "All product specifications, kVA ratings, and images on www.powerforceindia.com are provided for general informational purposes and are subject to technical updates without prior notice. Final pricing, taxes, delivery schedules, warranty coverage, and AMC terms are governed strictly by the official written quotation and purchase order accepted by Powerforce Energy Solution Pvt. Ltd.",
   },
   {
-    title: "3. Intellectual Property",
-    body: "All Powerforce branding, logos, text, and custom graphics on this site are the property of Powerforce Energy Solution Pvt. Ltd. Manufacturer trademarks (such as Hitachi, Vertiv, Exide, APC, and Comtech) belong to their respective owners.",
+    title: "3. Trademarks & Intellectual Property",
+    body: "All Powerforce branding, logos, text, and custom graphics on this site are the property of Powerforce Energy Solution Pvt. Ltd. Hitachi, Schneider Electric/APC, Vertiv, Exide, and Comtech are trademarks of their respective owners.",
   },
   {
-    title: "4. Governing Law",
-    body: "These terms are governed by the laws of India, with jurisdiction in Ahmedabad, Gujarat.",
+    title: "4. Governing Law & Jurisdiction",
+    body: "All disputes are subject to the exclusive jurisdiction of the courts in Ahmedabad, Gujarat, India.",
   },
 ];
 

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
-import { Page, card, posts, slugify } from "../components/site";
+import { DetailSidebar, Page, card, posts, slugify } from "../components/site";
 
 export const Route = createFileRoute("/blog/$slug")({
   head: ({ params }) => {
@@ -51,6 +51,12 @@ const articleBody: Record<string, { paragraphs: string[]; takeaways: string[] }>
   },
 };
 
+const postImages: Record<string, string> = {
+  "how-to-choose-the-right-ups": "/blog/choose-right-ups.jpg",
+  "extending-battery-life": "/blog/extending-battery-life.jpg",
+  "why-stabilizers-matter": "/products/servo-stabilizers.jpg",
+};
+
 function BlogDetailPage() {
   const { slug } = Route.useParams();
   const title = posts.find((p) => slugify(p) === slug) ?? slug.replace(/-/g, " ");
@@ -66,11 +72,12 @@ function BlogDetailPage() {
           <ArrowLeft className="h-4 w-4" /> Back to all articles
         </Link>
       </div>
-      <article className={`${card} max-w-3xl space-y-5`}>
+      <div className="grid gap-8 lg:grid-cols-12">
+        <article className={`${card} space-y-5 lg:col-span-8`}>
         <img
-          src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80"
+          src={postImages[slug] ?? "/blog/choose-right-ups.jpg"}
           alt={title}
-          className="h-64 w-full rounded-xl object-cover"
+          className="h-72 w-full rounded-xl bg-slate-50 object-contain p-2"
         />
         <h2 className="text-2xl font-bold text-foreground">{title}</h2>
 
@@ -105,6 +112,10 @@ function BlogDetailPage() {
           Talk to an Engineer <ArrowRight className="h-4 w-4" />
         </Link>
       </article>
+        <div className="lg:col-span-4">
+          <DetailSidebar title="Need Power Advice?" />
+        </div>
+      </div>
     </Page>
   );
 }

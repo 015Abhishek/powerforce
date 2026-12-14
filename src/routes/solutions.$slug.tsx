@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
-import { Page, card, slugify, solutions } from "../components/site";
+import { DetailSidebar, Page, card, slugify, solutions } from "../components/site";
 
 export const Route = createFileRoute("/solutions/$slug")({
   head: ({ params }) => {
@@ -48,6 +48,12 @@ const solutionContent: Record<
   },
 };
 
+const solutionImages: Record<string, string> = {
+  "home-office": "/solutions/home-office.jpg",
+  "business-commercial": "/products/online-ups.jpg",
+  "data-center-industrial": "/products/industrial-ups.jpg",
+};
+
 function SolutionDetailPage() {
   const { slug } = Route.useParams();
   const match = solutions.find(([t]) => slugify(t) === slug);
@@ -66,7 +72,13 @@ function SolutionDetailPage() {
           <ArrowLeft className="h-4 w-4" /> Back to all solutions
         </Link>
       </div>
-      <div className={`${card} max-w-3xl space-y-6`}>
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className={`${card} space-y-6 lg:col-span-8`}>
+        <img
+          src={solutionImages[slug] ?? "/products/online-ups.jpg"}
+          alt={title}
+          className="h-72 w-full rounded-xl bg-slate-50 object-contain p-2"
+        />
         <div>
           <h2 className="text-xl font-bold text-foreground">
             End-to-End {title} Power Protection
@@ -117,6 +129,10 @@ function SolutionDetailPage() {
         >
           Discuss Your Requirement <ArrowRight className="h-4 w-4" />
         </Link>
+        </div>
+        <div className="lg:col-span-4">
+          <DetailSidebar title="Discuss Your Setup" />
+        </div>
       </div>
     </Page>
   );

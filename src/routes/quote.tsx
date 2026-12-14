@@ -50,24 +50,14 @@ function QuotePage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className={`${card} space-y-5`}>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block text-sm font-medium text-foreground">Full Name *</label>
-                  <input
-                    required
-                    type="text"
-                    placeholder="Your name"
-                    className="mt-1.5 w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground">Company / Organization</label>
-                  <input
-                    type="text"
-                    placeholder="Company name"
-                    className="mt-1.5 w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary"
-                  />
-                </div>
+              <div>
+                <label className="block text-sm font-medium text-foreground">Full Name *</label>
+                <input
+                  required
+                  type="text"
+                  placeholder="Your name"
+                  className="mt-1.5 w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary"
+                />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -86,30 +76,6 @@ function QuotePage() {
                     required
                     type="email"
                     placeholder="you@company.com"
-                    className="mt-1.5 w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary"
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block text-sm font-medium text-foreground">Application Sector</label>
-                  <select className="mt-1.5 w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary">
-                    <option>Home &amp; Office</option>
-                    <option>Business / Commercial</option>
-                    <option>Industrial / Manufacturing</option>
-                    <option>Data Centre / IT</option>
-                    <option>Healthcare / Labs</option>
-                    <option>UPS Rental / Event</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground">
-                    Estimated Load / Capacity (kVA)
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 10 kVA, 60 kVA, 200 kVA"
                     className="mt-1.5 w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm outline-none focus:border-primary"
                   />
                 </div>
@@ -160,6 +126,19 @@ function QuotePage() {
                 <span>{company.email}</span>
               </div>
             </div>
+          </div>
+
+          <div className={`${card} overflow-hidden p-0`}>
+            <div className="border-b px-5 py-3.5">
+              <h3 className="font-semibold text-foreground">Location Map</h3>
+            </div>
+            <iframe
+              title="Powerforce Energy Solution Location"
+              src="https://maps.google.com/maps?q=Gayatri%20Apartment%2C%20Ghatlodia%20Police%20Station%2C%20Ahmedabad%20380061%2C%20Gujarat&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              className="h-44 w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </div>

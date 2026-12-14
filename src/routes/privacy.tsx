@@ -16,19 +16,19 @@ export const Route = createFileRoute("/privacy")({
 const sections = [
   {
     title: "1. Information We Collect",
-    body: "When you submit a quote request, service inquiry, or contact form on our website, we collect your name, company name, email address, phone number, and project requirements so our engineering team can respond accurately.",
+    body: "Powerforce Energy Solution Pvt. Ltd. (\"Powerforce,\" \"we,\" or \"us\") collects personal and business contact details voluntarily submitted via our Get a Quote, Contact, Support/Complaint, and Dealer Inquiry forms (name, company, designation, phone, email, and site location).",
   },
   {
     title: "2. How We Use Your Information",
-    body: "Your contact and technical details are used strictly to prepare quotations, schedule site surveys, coordinate AMC or breakdown support, and communicate regarding your Powerforce products and services. We never sell or rent your personal data to third parties.",
+    body: "Your details are used strictly to prepare technical proposals, schedule site audits, and provide customer support. We never sell, rent, or trade your data to third parties.",
   },
   {
-    title: "3. Data Security & Retention",
-    body: "We maintain reasonable administrative and technical safeguards to protect your inquiry records from unauthorized access. Information is retained only as long as necessary to fulfill your service request or comply with applicable Indian business regulations.",
+    title: "3. OEM Warranty Sharing",
+    body: "Information is shared with OEM partners (such as Hitachi or APC by Schneider Electric) only when required for product warranty registration.",
   },
   {
     title: "4. Contact Us",
-    body: `If you have questions about this Privacy Policy or wish to update or delete your contact details, please reach out to ${company.name} at ${company.email} or call ${company.phones[0]}.`,
+    body: `For data queries or to update your contact details, please contact ${company.name} at powerforce.ahd@gmail.com or call ${company.phones[0]}.`,
   },
 ];
 

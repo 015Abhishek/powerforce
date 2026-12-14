@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { Page, products, productImages, slugify, card } from "../components/site";
+import { Page, products, productDetails, productImages, slugify, card } from "../components/site";
 
 export const Route = createFileRoute("/products/")({
   head: () => ({
@@ -21,21 +21,29 @@ function ProductsPage() {
         {products.map((p) => {
           const slug = slugify(p);
           const img = productImages[slug] ?? "/products/online-ups.jpg";
+          const summary =
+            productDetails[slug]?.summary ??
+            "Reliable power-backup and conditioning equipment from Powerforce.";
           return (
             <Link
               key={p}
               to="/products/$slug"
               params={{ slug }}
-              className={`${card} animate-fade-up flex flex-col`}
+              className={`${card} animate-fade-up flex flex-col justify-between`}
             >
-              <div className="mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-50">
-                <img
-                  src={img}
-                  alt={p}
-                  className="h-full w-full object-contain p-2"
-                />
+              <div>
+                <div className="mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-50">
+                  <img
+                    src={img}
+                    alt={p}
+                    className="h-full w-full object-contain p-2"
+                  />
+                </div>
+                <h3 className="font-semibold text-foreground">{p}</h3>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                  {summary}
+                </p>
               </div>
-              <h3 className="font-semibold text-foreground">{p}</h3>
               <p className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
                 Learn more <ArrowRight className="h-3.5 w-3.5" />
               </p>

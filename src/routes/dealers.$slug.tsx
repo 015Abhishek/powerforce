@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, MapPin } from "lucide-react";
-import { Page, card, company, dealers, slugify } from "../components/site";
+import { DetailSidebar, Page, card, company, dealers, slugify } from "../components/site";
 
 export const Route = createFileRoute("/dealers/$slug")({
   head: ({ params }) => {
@@ -47,7 +47,8 @@ function DealerDetailPage() {
           <ArrowLeft className="h-4 w-4" /> Back to dealer network
         </Link>
       </div>
-      <div className={`${card} max-w-3xl space-y-5`}>
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className={`${card} space-y-5 lg:col-span-8`}>
         <h2 className="text-xl font-bold text-foreground">Connect with {title} Support</h2>
         <p className="leading-relaxed text-muted-foreground">
           {extra?.note ??
@@ -87,6 +88,10 @@ function DealerDetailPage() {
         >
           Send Dealer Inquiry <ArrowRight className="h-4 w-4" />
         </Link>
+        </div>
+        <div className="lg:col-span-4">
+          <DetailSidebar title="Regional Desk" />
+        </div>
       </div>
     </Page>
   );

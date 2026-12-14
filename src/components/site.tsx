@@ -42,22 +42,22 @@ export const processSteps = [
   {
     step: "01",
     title: "Assess",
-    desc: "On-site load study, power-quality audit, and requirement analysis.",
+    desc: "Our engineers conduct a thorough on-site load study, harmonic and power-quality audit, earthing verification, and backup-runtime analysis so every kVA and Ah is sized accurately for your facility.",
   },
   {
     step: "02",
     title: "Design",
-    desc: "Custom-engineered UPS, battery, and stabilizer configuration.",
+    desc: "We engineer a tailored power architecture—selecting the right Online UPS, SMF/tubular/lithium battery bank, servo voltage stabilizer, and custom switchgear or rack layout for N+1 reliability.",
   },
   {
     step: "03",
     title: "Install",
-    desc: "Equipment dispatch, commissioning, and integrated system testing.",
+    desc: "From safe equipment dispatch and cabling to full-load bank testing and handover, our field team commissions your system cleanly with minimal disruption to your daily operations.",
   },
   {
     step: "04",
     title: "Support",
-    desc: "AMC maintenance, remote/battery monitoring, rental, and 24/7 response.",
+    desc: "Stay protected year-round with preventive AMC contracts, real-time battery and remote monitoring, 1–500 kVA UPS hire during shutdowns, and 24/7 breakdown response across Gujarat and India.",
   },
 ];
 
@@ -267,11 +267,10 @@ export function Header() {
         <Link
           to="/"
           aria-label="Powerforce Home"
-          className={`shrink-0 transition-all duration-300 sm:ml-14 ${
-            scrolled
-              ? "rounded-full bg-white/45 px-4 py-1.5 shadow-sm ring-1 ring-slate-900/10 backdrop-blur-lg"
-              : "bg-transparent px-0 py-1.5"
-          }`}
+          className={`shrink-0 transition-all duration-300 sm:ml-14 ${scrolled
+            ? "rounded-full bg-white/45 px-4 py-1.5 shadow-sm ring-1 ring-slate-900/10 backdrop-blur-lg"
+            : "bg-transparent px-0 py-1.5"
+            }`}
         >
           <BrandLogo />
         </Link>
@@ -286,29 +285,43 @@ export function Header() {
               <div key={to} className="relative flex items-center gap-3">
                 {idx > 0 && <span className="h-1.5 w-1.5 rounded-full bg-slate-300" aria-hidden="true" />}
                 {items ? (
-                  <button
-                    type="button"
-                    onClick={() => setOpenMenu(isOpen ? null : to)}
-                    className={`inline-flex items-center gap-1 whitespace-nowrap transition-colors ${
-                      isOpen || isCurrent ? "font-semibold text-primary" : "text-slate-800"
-                    }`}
-                  >
-                    <span>{n}</span>
-                    <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
-                  </button>
+                  <div className="inline-flex items-center gap-0.5">
+                    <Link
+                      to={to}
+                      onClick={() => setOpenMenu(null)}
+                      className={`whitespace-nowrap transition-colors ${
+                        isOpen || isCurrent ? "font-semibold text-primary" : "text-slate-800"
+                      }`}
+                    >
+                      {n}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setOpenMenu(isOpen ? null : to)}
+                      aria-label={`Toggle ${n} menu`}
+                      className={`inline-flex items-center p-0.5 transition-colors ${
+                        isOpen || isCurrent ? "text-primary" : "text-slate-800"
+                      }`}
+                    >
+                      <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
                 ) : (
                   <Link
                     to={to}
                     onClick={() => setOpenMenu(null)}
-                    className={`whitespace-nowrap transition-colors ${
-                      isCurrent ? "font-semibold text-primary" : "text-slate-800"
-                    }`}
+                    className={`whitespace-nowrap transition-colors ${isCurrent ? "font-semibold text-primary" : "text-slate-800"
+                      }`}
                   >
                     {n}
                   </Link>
                 )}
                 {items && isOpen && (
-                  <div className="absolute top-full left-0 z-40 mt-4 max-h-80 w-60 overflow-y-auto rounded-2xl border bg-white/95 py-2 shadow-lg backdrop-blur-md">
+                  <div
+                    className={`absolute top-full left-0 z-40 mt-4 rounded-2xl border bg-white/95 py-2 shadow-lg backdrop-blur-md ${
+                      items.length > 7 ? "w-[26rem]" : "w-60"
+                    }`}
+                  >
                     <Link
                       to={to}
                       onClick={() => setOpenMenu(null)}
@@ -316,17 +329,19 @@ export function Header() {
                     >
                       All {n} →
                     </Link>
-                    {items.map((item) => (
-                      <Link
-                        key={item.slug}
-                        to={item.to as "/products/$slug"}
-                        params={{ slug: item.slug }}
-                        onClick={() => setOpenMenu(null)}
-                        className="block px-4 py-2 text-sm text-slate-700"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
+                    <div className={items.length > 7 ? "grid grid-cols-2 gap-x-2" : ""}>
+                      {items.map((item) => (
+                        <Link
+                          key={item.slug}
+                          to={item.to as "/products/$slug"}
+                          params={{ slug: item.slug }}
+                          onClick={() => setOpenMenu(null)}
+                          className="block px-4 py-2 text-sm text-slate-700"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
@@ -430,9 +445,8 @@ export function Header() {
                 key={to}
                 to={to}
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-xl px-4 py-2.5 ${
-                  isCurrent ? "bg-sky-50 font-semibold text-primary" : "text-slate-700"
-                }`}
+                className={`rounded-xl px-4 py-2.5 ${isCurrent ? "bg-sky-50 font-semibold text-primary" : "text-slate-700"
+                  }`}
               >
                 {n}
               </Link>
@@ -453,7 +467,12 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="border-t bg-gradient-to-b from-slate-900 to-slate-950 px-6 py-14 text-sm text-slate-200">
+    <footer className="relative border-t bg-gradient-to-b from-slate-900 to-slate-950 px-6 py-14 text-sm text-slate-200">
+      <div className="mb-6 xl:mb-0 xl:absolute xl:top-14 xl:left-12">
+        <div className="inline-block rounded-xl bg-white/95 px-3 py-1.5 shadow-sm">
+          <BrandLogo />
+        </div>
+      </div>
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
         <div>
           <div className="text-base font-bold text-white">{company.name}</div>
@@ -532,6 +551,44 @@ export const productImages: Record<string, string> = {
   "industrial-power-lines": "/products/industrial-power-lines.jpg",
 };
 
+export const serviceImages: Record<string, string> = {
+  "ups-maintenance-contracts": "/services/ups-maintenance-contracts.jpg",
+  "battery-monitoring": "/services/battery-monitoring.jpg",
+  "remote-monitoring": "/services/remote-monitoring.jpg",
+  "ups-hire": "/services/ups-hire.jpg",
+  "relocation-disposal": "/services/relocation-disposal.jpg",
+  installation: "/services/installation.jpg",
+  "power-audits": "/services/power-audits.jpg",
+  "24-7-breakdown-support": "/services/24-7-breakdown-support.jpg",
+};
+
+export const serviceDetails: Record<string, { summary: string }> = {
+  "ups-maintenance-contracts": {
+    summary: "Preventive & comprehensive AMC plans with scheduled inspections, thermal checks, and priority spares.",
+  },
+  "battery-monitoring": {
+    summary: "Impedance, voltage, and load-bank testing to catch weak cells early and maximize battery bank life.",
+  },
+  "remote-monitoring": {
+    summary: "24/7 telemetry for UPS load, battery health, and fault alerts via SNMP, Modbus, and cloud dashboards.",
+  },
+  "ups-hire": {
+    summary: "Flexible 1–500 kVA UPS rental units for planned shutdowns, events, and emergency backup.",
+  },
+  "relocation-disposal": {
+    summary: "Safe rigging, transport, recommissioning, and eco-compliant battery & e-waste disposal.",
+  },
+  installation: {
+    summary: "Turnkey site preparation, cabling, switchgear integration, and full-load commissioning.",
+  },
+  "power-audits": {
+    summary: "Harmonic, power-quality, and earthing diagnostics to eliminate downtime and equipment faults.",
+  },
+  "24-7-breakdown-support": {
+    summary: "Round-the-clock field engineer dispatch and rapid fault resolution across Gujarat and India.",
+  },
+};
+
 export function Grid({
   items,
   cols = "sm:grid-cols-2 lg:grid-cols-4",
@@ -573,5 +630,53 @@ export function Grid({
         );
       })}
     </div>
+  );
+}
+
+export function DetailSidebar({
+  title = "Need Expert Assistance?",
+  subtitle = "Speak directly with our Ahmedabad engineering desk for sizing, pricing, or on-site support.",
+}: {
+  title?: string;
+  subtitle?: string;
+}) {
+  return (
+    <aside className="space-y-6">
+      <div className={`${card} space-y-4 bg-gradient-to-br from-sky-50/70 to-white`}>
+        <h3 className="text-lg font-bold text-foreground">{title}</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
+        <div className="space-y-2.5 border-t pt-4 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2.5">
+            <Phone className="h-4 w-4 shrink-0 text-primary" />
+            <span>{company.phones[0]}</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <Mail className="h-4 w-4 shrink-0 text-primary" />
+            <span>{company.email}</span>
+          </div>
+          <div className="flex items-start gap-2.5">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <span>Ahmedabad, Gujarat · Pan-India Support</span>
+          </div>
+        </div>
+        <Link
+          to="/quote"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm"
+        >
+          Request a Quote <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+
+      <div className={`${card} space-y-3`}>
+        <div className="text-xs font-semibold uppercase tracking-wider text-primary">
+          Why Powerforce
+        </div>
+        <ul className="space-y-2 text-sm text-muted-foreground">
+          <li>• Incorporated 2012 · 32+ professionals</li>
+          <li>• 24/7 breakdown &amp; AMC support</li>
+          <li>• Authorized partner for 11+ global brands</li>
+        </ul>
+      </div>
+    </aside>
   );
 }
