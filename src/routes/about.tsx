@@ -81,14 +81,73 @@ function AboutPage() {
 
       <div className="mt-14">
         <h2 className="text-2xl font-bold text-foreground">Our 4-Step Delivery Process</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          {processSteps.map((s) => (
-            <div key={s.step} className={`${card} p-7`}>
-              <div className="text-xs font-bold tracking-widest text-primary">STEP {s.step}</div>
-              <h3 className="mt-2 text-lg font-semibold text-foreground">{s.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-            </div>
-          ))}
+        <p className="mt-1 text-sm text-muted-foreground">
+          From initial site assessment to 24/7 lifecycle support.
+        </p>
+
+        <div className="relative mt-10 grid gap-8 md:grid-cols-2 md:gap-16">
+          {/* Desktop flow arrows: 01 -> 02 (top), 02 -> 03 (right), 04 <- 03 (bottom) */}
+          <svg
+            viewBox="0 0 64 20"
+            className="pointer-events-none absolute top-1/4 left-1/2 hidden h-5 w-14 -translate-x-1/2 -translate-y-1/2 text-primary/50 md:block"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 10h56m-8-7 8 7-8 7" />
+          </svg>
+          <svg
+            viewBox="0 0 20 64"
+            className="pointer-events-none absolute top-1/2 right-1/4 hidden h-14 w-5 translate-x-1/2 -translate-y-1/2 text-primary/50 md:block"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 2v56m-7-8 7 8 7-8" />
+          </svg>
+          <svg
+            viewBox="0 0 64 20"
+            className="pointer-events-none absolute bottom-1/4 left-1/2 hidden h-5 w-14 -translate-x-1/2 translate-y-1/2 text-primary/50 md:block"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M62 10H6m8-7-8 7 8 7" />
+          </svg>
+
+          {processSteps.map((s, idx) => {
+            const orderClass =
+              idx === 0
+                ? "md:order-1"
+                : idx === 1
+                  ? "md:order-2"
+                  : idx === 2
+                    ? "md:order-4"
+                    : "md:order-3";
+            return (
+              <div
+                key={s.step}
+                className={`${card} ${orderClass} flex items-start gap-4 p-7`}
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-white text-sm font-bold text-primary shadow-sm">
+                  {s.step}
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-foreground">{s.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -119,8 +178,8 @@ function AboutPage() {
                 className={`${card} flex flex-col justify-between p-5`}
               >
                 <div>
-                  <div className="mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-50">
-                    <img src={img} alt={item} className="h-full w-full object-contain p-2" />
+                  <div className="mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl">
+                    <img src={img} alt={item} className="h-full w-full object-cover" />
                   </div>
                   <div className="font-semibold text-foreground">{item}</div>
                   <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">

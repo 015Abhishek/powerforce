@@ -74,11 +74,13 @@ function SolutionDetailPage() {
       </div>
       <div className="grid gap-8 lg:grid-cols-12">
         <div className={`${card} space-y-6 lg:col-span-8`}>
-        <img
-          src={solutionImages[slug] ?? "/products/online-ups.jpg"}
-          alt={title}
-          className="h-72 w-full rounded-xl bg-slate-50 object-contain p-2"
-        />
+        <div className="h-72 w-full overflow-hidden rounded-xl bg-gradient-to-b from-[#d6dadb] via-[#e2e5e7] to-[#eceeef] md:h-80">
+          <img
+            src={solutionImages[slug] ?? "/products/online-ups.jpg"}
+            alt={title}
+            className="mx-auto h-full w-auto object-contain [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+          />
+        </div>
         <div>
           <h2 className="text-xl font-bold text-foreground">
             End-to-End {title} Power Protection

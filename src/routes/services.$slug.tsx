@@ -124,11 +124,13 @@ function ServiceDetailPage() {
       </div>
       <div className="grid gap-8 lg:grid-cols-12">
         <div className={`${card} space-y-5 lg:col-span-8`}>
-        <img
-          src={serviceImages[slug] ?? "/services/ups-maintenance-contracts.jpg"}
-          alt={title}
-          className="h-72 w-full rounded-xl bg-slate-50 object-contain p-2"
-        />
+        <div className="aspect-[16/10] w-full overflow-hidden rounded-xl">
+          <img
+            src={serviceImages[slug] ?? "/services/ups-maintenance-contracts.jpg"}
+            alt={title}
+            className="h-full w-full object-cover"
+          />
+        </div>
         <h2 className="text-xl font-bold text-foreground">{title}</h2>
         <p className="leading-relaxed text-muted-foreground">
           {extra?.summary ??

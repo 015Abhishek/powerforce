@@ -47,7 +47,7 @@ function ProcessTimeline() {
   }, []);
 
   const icons = [
-    /* Step 1: Assess — Detailed Power-Quality Audit & Load Analyzer */
+    /* Step 1: Assess â€” Detailed Power-Quality Audit & Load Analyzer */
     <svg key="assess" viewBox="0 0 80 80" className="h-24 w-24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <rect x="14" y="12" width="40" height="54" rx="5" fill="currentColor" fillOpacity="0.08" />
       <rect x="26" y="7" width="16" height="9" rx="2.5" fill="#ffffff" />
@@ -59,7 +59,7 @@ function ProcessTimeline() {
       <circle cx="56" cy="54" r="7" fill="currentColor" fillOpacity="0.14" />
       <path d="m64 62 7 7" strokeWidth="2.5" />
     </svg>,
-    /* Step 2: Design — Detailed UPS & Battery Architecture Blueprint */
+    /* Step 2: Design â€” Detailed UPS & Battery Architecture Blueprint */
     <svg key="design" viewBox="0 0 80 80" className="h-24 w-24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 14a4 4 0 0 1 4-4h38l14 14v42a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14z" fill="currentColor" fillOpacity="0.08" />
       <path d="M54 10v14h14" />
@@ -70,7 +70,7 @@ function ProcessTimeline() {
       <path d="M36 41h8" strokeDasharray="2 2" />
       <path d="M20 60h40M20 58v4M60 58v4" strokeWidth="1.4" />
     </svg>,
-    /* Step 3: Install — Detailed Commissioning, Switchgear & Load Testing */
+    /* Step 3: Install â€” Detailed Commissioning, Switchgear & Load Testing */
     <svg key="install" viewBox="0 0 80 80" className="h-24 w-24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <rect x="14" y="14" width="36" height="48" rx="5" fill="currentColor" fillOpacity="0.08" />
       <rect x="21" y="21" width="22" height="12" rx="2" fill="#ffffff" />
@@ -83,7 +83,7 @@ function ProcessTimeline() {
       <path d="M58 45v14M51 52h14M53 47l10 10M63 47 53 57" strokeWidth="1.6" />
       <circle cx="58" cy="52" r="4" fill="currentColor" fillOpacity="0.2" />
     </svg>,
-    /* Step 4: Support — Detailed 24/7 Monitoring Shield & Engineer Care */
+    /* Step 4: Support â€” Detailed 24/7 Monitoring Shield & Engineer Care */
     <svg key="support" viewBox="0 0 80 80" className="h-24 w-24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M40 70s22-10 22-28V20L40 11 18 20v22c0 18 22 28 22 28z" fill="currentColor" fillOpacity="0.08" />
       <path d="M26 38v-3a14 14 0 0 1 28 0v3" />
@@ -153,36 +153,36 @@ function PortfolioCards() {
       "/products/$slug",
       "online-ups",
       "Online UPS Systems",
-      "1 kVA – 500 kVA double-conversion UPS from Vertiv (Liebert), Hitachi Hi-Rel, APC, Delta, and BPE.",
+      "1 kVA â€“ 500 kVA double-conversion UPS from Vertiv (Liebert), Hitachi Hi-Rel, APC, Delta, and BPE.",
     ],
     [
       "/products/$slug",
       "smf-batteries",
       "SMF, Tubular & Lithium Batteries",
-      "Exide SMF VRLA (7Ah–65Ah), PowerSafe Plus, Hitachi, Vertiv, and Chloride backup batteries.",
+      "Exide SMF VRLA (7Ahâ€“65Ah), PowerSafe Plus, Hitachi, Vertiv, and Chloride backup batteries.",
     ],
     [
       "/products/$slug",
       "servo-stabilizers",
       "Servo Voltage Stabilizers",
-      "10 kVA – 500 kVA single & three-phase air/oil-cooled stabilizers for machinery and IT loads.",
+      "10 kVA â€“ 500 kVA single & three-phase air/oil-cooled stabilizers for machinery and IT loads.",
     ],
     [
       "/products/$slug",
       "inverters",
       "Inverters & DC Chargers",
-      "Pure sine wave inverters (1–5 kVA) from Genus & Luminous, plus Stallion DSP battery chargers.",
+      "Pure sine wave inverters (1â€“5 kVA) from Genus & Luminous, plus Stallion DSP battery chargers.",
     ],
     [
       "/solutions/$slug",
       "data-center-industrial",
       "Data Centre & Industrial",
-      "Vertiv EXL S1 (300–1200 kW), Trinergy Cube, server racks, and LV/HT electrical turnkey projects.",
+      "Vertiv EXL S1 (300â€“1200 kW), Trinergy Cube, server racks, and LV/HT electrical turnkey projects.",
     ],
     [
       "/services/$slug",
       "ups-hire",
-      "1–500 kVA UPS Hire & AMC",
+      "1â€“500 kVA UPS Hire & AMC",
       "Temporary UPS rental for events & outages, plus 24/7 breakdown support and remote monitoring.",
     ],
   ] as const;
@@ -241,22 +241,23 @@ function Index() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-sky-50/80 via-white to-blue-50/70 pt-36 pb-0 md:pt-44">
-        <div className="mx-auto max-w-6xl px-6 pb-16">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+      <section className="relative overflow-hidden bg-gradient-to-br from-sky-50/80 via-white to-blue-50/70 pt-36 pb-0 md:pt-44 lg:[zoom:1.1]">
+        <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+          <div className="grid items-start gap-12 lg:grid-cols-12">
             {/* Left Column */}
-            <div className="animate-fade-up lg:col-span-6">
+            <div className="animate-fade-up relative z-10 lg:col-span-6">
               <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                Power your <br className="hidden sm:inline" />
-                operations{" "}
-                <span className="font-serif font-normal italic text-primary">non-stop</span>
+                <span className="whitespace-nowrap">Power your operations</span>{" "}
+                <span className="whitespace-nowrap font-serif font-normal italic text-primary">
+                  non-stop
+                </span>
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Online UPS, industrial batteries, and voltage stabilization—engineered, installed,
-                and supported 24/7 by Powerforce across Gujarat &amp; India.
+                Online UPS, industrial batteries, and voltage stabilization&mdash;engineered,
+                installed, and supported 24/7 by Powerforce across Gujarat &amp; India.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-[88px] flex flex-col items-start gap-3">
                 <Link
                   to="/quote"
                   className="inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-md"
@@ -273,133 +274,15 @@ function Index() {
             </div>
 
             {/* Right Column: 3D Realistic Animated UPS & Battery System (No Card) */}
-            <div className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:ml-auto lg:mr-0 lg:translate-x-6">
-              <svg
-                viewBox="0 0 600 440"
-                className="h-auto w-full drop-shadow-2xl"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="3D Powerforce Online UPS and Battery Bank System with animated power flow"
-              >
-                <defs>
-                  <linearGradient id="upsFront" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#1e293b" />
-                    <stop offset="100%" stopColor="#0f172a" />
-                  </linearGradient>
-                  <linearGradient id="upsSide" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#334155" />
-                    <stop offset="100%" stopColor="#1e293b" />
-                  </linearGradient>
-                  <linearGradient id="upsTop" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#475569" />
-                    <stop offset="100%" stopColor="#334155" />
-                  </linearGradient>
-                  <linearGradient id="blueAccent" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#38bdf8" />
-                    <stop offset="100%" stopColor="#0284c7" />
-                  </linearGradient>
-                  <linearGradient id="emeraldCharge" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#34d399" />
-                    <stop offset="100%" stopColor="#10b981" />
-                  </linearGradient>
-                  <filter id="neonGlow" x="-60%" y="-60%" width="220%" height="220%">
-                    <feGaussianBlur stdDeviation="5" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                {/* Floor Shadow */}
-                <ellipse cx="300" cy="396" rx="240" ry="22" fill="#0f172a" opacity="0.16" />
-
-                {/* Bottom Status Pill */}
-                <g transform="translate(195, 404)">
-                  <rect width="210" height="24" rx="12" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" />
-                  <circle cx="16" cy="12" r="3.5" fill="#10b981" filter="url(#neonGlow)" />
-                  <text x="27" y="15.5" fontSize="8.5" fontWeight="700" fill="#e0f2fe" fontFamily="system-ui, sans-serif" letterSpacing="0.5">
-                    1–500 kVA · 24/7 PROTECTED
-                  </text>
-                </g>
-
-                {/* Grid / Solar Input Badge (Far Left) */}
-                <g transform="translate(12, 188)">
-                  <rect width="62" height="52" rx="10" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
-                  <path d="M33 12L24 25H31L29 36L38 23H31L33 12Z" fill="#38bdf8" filter="url(#neonGlow)" />
-                  <text x="31" y="45" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#e0f2fe" fontFamily="system-ui, sans-serif">
-                    INPUT
-                  </text>
-                </g>
-                <path d="M74 214 L105 214" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" filter="url(#neonGlow)" className="animate-flow" />
-
-                {/* 3D Online UPS Tower (Left) */}
-                <g>
-                  <polygon points="105,82 225,52 295,74 175,104" fill="url(#upsTop)" />
-                  <polygon points="225,52 295,74 295,368 225,388" fill="url(#upsSide)" />
-                  <polygon points="105,82 225,52 225,388 105,368" fill="url(#upsFront)" stroke="#38bdf8" strokeWidth="1.5" />
-                  <rect x="114" y="96" width="5" height="256" rx="2.5" fill="url(#blueAccent)" filter="url(#neonGlow)" />
-                  <rect x="132" y="106" width="76" height="48" rx="6" fill="#020617" stroke="#38bdf8" strokeWidth="1.5" />
-                  <circle cx="144" cy="119" r="3.5" fill="#10b981" filter="url(#neonGlow)" />
-                  <text x="153" y="122" fontSize="9" fontWeight="700" fill="#38bdf8" fontFamily="system-ui, sans-serif">
-                    ONLINE UPS
-                  </text>
-                  <text x="142" y="136" fontSize="9" fontWeight="700" fill="#a7f3d0" fontFamily="system-ui, sans-serif">
-                    230V · 99.9%
-                  </text>
-                  <path d="M142 146 Q150 140, 158 146 T174 146 T190 146" stroke="#38bdf8" strokeWidth="1.5" fill="none" />
-                  <g fill="#334155">
-                    <rect x="132" y="170" width="76" height="6" rx="3" />
-                    <rect x="132" y="184" width="76" height="6" rx="3" />
-                    <rect x="132" y="198" width="76" height="6" rx="3" />
-                    <rect x="132" y="212" width="76" height="6" rx="3" />
-                  </g>
-                  <rect x="132" y="236" width="76" height="32" rx="5" fill="#020617" stroke="#0ea5e9" strokeWidth="1" />
-                  <text x="170" y="250" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#7dd3fc" fontFamily="system-ui, sans-serif">
-                    SERVO STABILIZER
-                  </text>
-                  <text x="170" y="261" textAnchor="middle" fontSize="7" fontWeight="600" fill="#34d399" fontFamily="system-ui, sans-serif">
-                    ±1% REGULATION
-                  </text>
-                  <rect x="132" y="318" width="76" height="22" rx="5" fill="#0284c7" opacity="0.25" stroke="#38bdf8" strokeWidth="1" />
-                  <text x="170" y="333" textAnchor="middle" fontSize="9" fontWeight="700" fill="#e0f2fe" fontFamily="system-ui, sans-serif">
-                    POWERFORCE
-                  </text>
-                </g>
-
-                {/* 3D Modular Battery Rack (Right) */}
-                <g>
-                  <polygon points="340,122 465,94 525,114 400,142" fill="url(#upsTop)" />
-                  <polygon points="465,94 525,114 525,368 465,388" fill="url(#upsSide)" />
-                  <polygon points="340,122 465,94 465,388 340,368" fill="url(#upsFront)" stroke="#10b981" strokeWidth="1.5" />
-                  {[0, 1, 2, 3].map((idx) => {
-                    const y = 148 + idx * 54;
-                    return (
-                      <g key={idx}>
-                        <rect x="356" y={y} width="92" height="38" rx="6" fill="#020617" stroke="#334155" strokeWidth="1.2" />
-                        <rect x="366" y={y + 12} width="58" height="14" rx="3" fill="url(#emeraldCharge)" filter="url(#neonGlow)" />
-                        <circle cx="436" cy={y + 19} r="3.5" fill="#38bdf8" filter="url(#neonGlow)" />
-                      </g>
-                    );
-                  })}
-                </g>
-
-                {/* Glowing Electricity Flow Cables */}
-                <path d="M295 220 C315 220, 320 220, 340 220" stroke="#34d399" strokeWidth="5" strokeLinecap="round" opacity="0.35" filter="url(#neonGlow)" />
-                <path d="M295 220 C315 220, 320 220, 340 220" stroke="#10b981" strokeWidth="3" strokeLinecap="round" className="animate-flow" />
-                <path d="M295 280 C315 280, 320 280, 340 280" stroke="#38bdf8" strokeWidth="5" strokeLinecap="round" opacity="0.35" filter="url(#neonGlow)" />
-                <path d="M295 280 C315 280, 320 280, 340 280" stroke="#0ea5e9" strokeWidth="3" strokeLinecap="round" className="animate-flow" />
-                {/* Output Power Line -> Protected Load */}
-                <path d="M525 240 L548 240" stroke="#f59e0b" strokeWidth="4" strokeLinecap="round" filter="url(#neonGlow)" className="animate-flow" />
-                <g transform="translate(546, 214)">
-                  <rect width="46" height="52" rx="10" fill="#0f172a" stroke="#f59e0b" strokeWidth="1.2" />
-                  <path d="M15 26L23 18L31 26V34H25V29H21V34H15V26Z" fill="#f59e0b" filter="url(#neonGlow)" />
-                  <text x="23" y="45" textAnchor="middle" fontSize="7" fontWeight="700" fill="#fef3c7" fontFamily="system-ui, sans-serif">
-                    LOAD
-                  </text>
-                </g>
-              </svg>
+            <div className="relative mx-auto w-full max-w-3xl lg:col-span-6 lg:mt-[74px] lg:ml-auto lg:mr-0 lg:-translate-x-40">
+              <video
+                src="/hero-animation.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="h-auto w-full mix-blend-multiply brightness-105 contrast-105 lg:scale-[1.75] [mask-image:radial-gradient(ellipse_at_center,black_70%,transparent_100%)]"
+              />
             </div>
           </div>
 
@@ -484,7 +367,7 @@ function Index() {
               From Site Study to 24/7 Support
             </h2>
             <p className="mt-3 text-muted-foreground">
-              We go beyond selling equipment—guiding every installation from initial site study to
+              We go beyond selling equipmentâ€”guiding every installation from initial site study to
               ongoing maintenance and monitoring.
             </p>
           </div>
@@ -571,8 +454,12 @@ function Index() {
                   className={`${card} animate-fade-up flex flex-col justify-between p-5`}
                 >
                   <div>
-                    <div className="mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-50">
-                      <img src={img} alt={item} className="h-full w-full object-contain p-2" />
+                    <div className="mb-3 aspect-[4/3] w-full overflow-hidden rounded-xl bg-gradient-to-b from-[#d6dadb] via-[#e2e5e7] to-[#eceeef]">
+                      <img
+                        src={img}
+                        alt={item}
+                        className="mx-auto h-full w-auto object-contain [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+                      />
                     </div>
                     <h3 className="font-semibold text-foreground">{item}</h3>
                     <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
@@ -639,46 +526,50 @@ function Index() {
   );
 }
 
-const reviews = [
+export const reviews = [
   {
     quote:
       "Powerforce sized and commissioned our 60 kVA online UPS and battery bank on schedule. Zero downtime during peak summer grid fluctuations.",
     name: "Rajesh Patel",
-    role: "IT Infrastructure Lead · Ahmedabad",
+    role: "IT Infrastructure Lead Â· Ahmedabad",
   },
   {
     quote:
       "Their servo stabilizer and AMC support have kept our CNC production line running smoothly. Rapid engineer response whenever we need a checkup.",
     name: "Nitin Desai",
-    role: "Plant Operations · Vadodara",
+    role: "Plant Operations Â· Vadodara",
   },
   {
     quote:
       "Dependable backup for our diagnostic imaging and lab equipment. The team handles everything from battery monitoring to annual maintenance.",
     name: "Dr. Meera Shah",
-    role: "Diagnostic Centre Director · Surat",
+    role: "Diagnostic Centre Director Â· Surat",
   },
   {
     quote:
       "We hired a 200 kVA UPS setup for our annual corporate summit. Delivery, battery bank configuration, and decommissioning were completely seamless.",
     name: "Kiran Joshi",
-    role: "Facilities Manager · Gandhinagar",
+    role: "Facilities Manager Â· Gandhinagar",
   },
   {
     quote:
       "Exide SMF batteries and Hitachi UPS units supplied by Powerforce have outperformed our previous setup with consistent backup times.",
     name: "Suresh Nair",
-    role: "Branch Operations · Rajkot",
+    role: "Branch Operations Â· Rajkot",
   },
   {
     quote:
       "Their engineering team conducted a thorough power audit and installed an isolation transformer that eliminated our recurring PLC faults.",
     name: "Amitabh Kulkarni",
-    role: "Automation Head · Bharuch",
+    role: "Automation Head Â· Bharuch",
   },
 ];
 
-function ReviewsCarousel() {
+export function ReviewsCarousel({
+  title = "Trusted by Businesses Across Gujarat",
+}: {
+  title?: string;
+} = {}) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -705,7 +596,7 @@ function ReviewsCarousel() {
             Client Feedback
           </p>
           <h2 className="mt-2 text-3xl font-bold text-foreground">
-            Trusted by Businesses Across Gujarat
+            {title}
           </h2>
         </div>
 
@@ -736,7 +627,7 @@ function ReviewsCarousel() {
                         ))}
                       </div>
                       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                        “{r.quote}”
+                        â€œ{r.quote}â€
                       </p>
                     </div>
                     <div className="mt-5 border-t pt-4">

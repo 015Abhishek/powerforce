@@ -206,3 +206,7 @@
   stroke-dasharray: 8 6;
   animation: flowDash 1s linear infinite;
 }
+
+main section + section {
+  margin-top: 1.5rem;
+}

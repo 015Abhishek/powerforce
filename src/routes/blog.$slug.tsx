@@ -74,11 +74,13 @@ function BlogDetailPage() {
       </div>
       <div className="grid gap-8 lg:grid-cols-12">
         <article className={`${card} space-y-5 lg:col-span-8`}>
-        <img
-          src={postImages[slug] ?? "/blog/choose-right-ups.jpg"}
-          alt={title}
-          className="h-72 w-full rounded-xl bg-slate-50 object-contain p-2"
-        />
+        <div className="aspect-[16/10] w-full overflow-hidden rounded-xl">
+          <img
+            src={postImages[slug] ?? "/blog/choose-right-ups.jpg"}
+            alt={title}
+            className="h-full w-full object-cover"
+          />
+        </div>
         <h2 className="text-2xl font-bold text-foreground">{title}</h2>
 
         {(extra?.paragraphs ?? [

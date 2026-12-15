@@ -32,11 +32,11 @@ function ProductsPage() {
               className={`${card} animate-fade-up flex flex-col justify-between`}
             >
               <div>
-                <div className="mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-50">
+                <div className="mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl">
                   <img
                     src={img}
                     alt={p}
-                    className="h-full w-full object-contain p-2"
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <h3 className="font-semibold text-foreground">{p}</h3>
