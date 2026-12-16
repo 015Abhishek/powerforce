@@ -17,7 +17,7 @@ export const Route = createFileRoute("/quote")({
   component: QuotePage,
 });
 
-function QuotePage() {
+export function QuoteForm() {
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -25,31 +25,28 @@ function QuotePage() {
     setSubmitted(true);
   };
 
+  if (submitted) {
+    return (
+      <div className={`${card} border-primary/40 bg-emerald-50/50 text-center`}>
+        <CheckCircle2 className="mx-auto h-12 w-12 text-primary" />
+        <h2 className="mt-4 text-2xl font-bold text-foreground">Quote Request Received</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Thank you for contacting {company.name}. Our team will review your requirements and
+          get back to you shortly. For urgent inquiries, call {company.phones[0]}.
+        </p>
+        <button
+          type="button"
+          onClick={() => setSubmitted(false)}
+          className="mt-6 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground"
+        >
+          Submit Another Request
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <Page
-      title="Request a Quote"
-      sub="Share your load capacity, application, and location. Our engineering team will recommend the right power solution."
-    >
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          {submitted ? (
-            <div className={`${card} border-primary/40 bg-emerald-50/50 text-center`}>
-              <CheckCircle2 className="mx-auto h-12 w-12 text-primary" />
-              <h2 className="mt-4 text-2xl font-bold text-foreground">Quote Request Received</h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Thank you for contacting {company.name}. Our team will review your requirements and
-                get back to you shortly. For urgent inquiries, call {company.phones[0]}.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="mt-6 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground"
-              >
-                Submit Another Request
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className={`${card} space-y-5`}>
+    <form onSubmit={handleSubmit} className={`${card} space-y-5`}>
               <div>
                 <label className="block text-sm font-medium text-foreground">Full Name *</label>
                 <input
@@ -106,7 +103,18 @@ function QuotePage() {
                 Submit Quote Request
               </button>
             </form>
-          )}
+  );
+}
+
+function QuotePage() {
+  return (
+    <Page
+      title="Request a Quote"
+      sub="Share your load capacity, application, and location. Our engineering team will recommend the right power solution."
+    >
+      <div className="grid gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <QuoteForm />
         </div>
 
         <div className="space-y-4">

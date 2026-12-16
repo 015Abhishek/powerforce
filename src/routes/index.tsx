@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -47,7 +47,7 @@ function ProcessTimeline() {
   }, []);
 
   const icons = [
-    /* Step 1: Assess â€” Detailed Power-Quality Audit & Load Analyzer */
+    /* Step 1: Assess — Detailed Power-Quality Audit & Load Analyzer */
     <svg key="assess" viewBox="0 0 80 80" className="h-24 w-24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <rect x="14" y="12" width="40" height="54" rx="5" fill="currentColor" fillOpacity="0.08" />
       <rect x="26" y="7" width="16" height="9" rx="2.5" fill="#ffffff" />
@@ -59,7 +59,7 @@ function ProcessTimeline() {
       <circle cx="56" cy="54" r="7" fill="currentColor" fillOpacity="0.14" />
       <path d="m64 62 7 7" strokeWidth="2.5" />
     </svg>,
-    /* Step 2: Design â€” Detailed UPS & Battery Architecture Blueprint */
+    /* Step 2: Design — Detailed UPS & Battery Architecture Blueprint */
     <svg key="design" viewBox="0 0 80 80" className="h-24 w-24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 14a4 4 0 0 1 4-4h38l14 14v42a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14z" fill="currentColor" fillOpacity="0.08" />
       <path d="M54 10v14h14" />
@@ -70,7 +70,7 @@ function ProcessTimeline() {
       <path d="M36 41h8" strokeDasharray="2 2" />
       <path d="M20 60h40M20 58v4M60 58v4" strokeWidth="1.4" />
     </svg>,
-    /* Step 3: Install â€” Detailed Commissioning, Switchgear & Load Testing */
+    /* Step 3: Install — Detailed Commissioning, Switchgear & Load Testing */
     <svg key="install" viewBox="0 0 80 80" className="h-24 w-24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <rect x="14" y="14" width="36" height="48" rx="5" fill="currentColor" fillOpacity="0.08" />
       <rect x="21" y="21" width="22" height="12" rx="2" fill="#ffffff" />
@@ -83,7 +83,7 @@ function ProcessTimeline() {
       <path d="M58 45v14M51 52h14M53 47l10 10M63 47 53 57" strokeWidth="1.6" />
       <circle cx="58" cy="52" r="4" fill="currentColor" fillOpacity="0.2" />
     </svg>,
-    /* Step 4: Support â€” Detailed 24/7 Monitoring Shield & Engineer Care */
+    /* Step 4: Support — Detailed 24/7 Monitoring Shield & Engineer Care */
     <svg key="support" viewBox="0 0 80 80" className="h-24 w-24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M40 70s22-10 22-28V20L40 11 18 20v22c0 18 22 28 22 28z" fill="currentColor" fillOpacity="0.08" />
       <path d="M26 38v-3a14 14 0 0 1 28 0v3" />
@@ -153,36 +153,36 @@ function PortfolioCards() {
       "/products/$slug",
       "online-ups",
       "Online UPS Systems",
-      "1 kVA â€“ 500 kVA double-conversion UPS from Vertiv (Liebert), Hitachi Hi-Rel, APC, Delta, and BPE.",
+      "1 kVA – 500 kVA double-conversion UPS from Vertiv (Liebert), Hitachi Hi-Rel, APC, Delta, and BPE.",
     ],
     [
       "/products/$slug",
       "smf-batteries",
       "SMF, Tubular & Lithium Batteries",
-      "Exide SMF VRLA (7Ahâ€“65Ah), PowerSafe Plus, Hitachi, Vertiv, and Chloride backup batteries.",
+      "Exide SMF VRLA (7Ah–65Ah), PowerSafe Plus, Hitachi, Vertiv, and Chloride backup batteries.",
     ],
     [
       "/products/$slug",
       "servo-stabilizers",
       "Servo Voltage Stabilizers",
-      "10 kVA â€“ 500 kVA single & three-phase air/oil-cooled stabilizers for machinery and IT loads.",
+      "10 kVA – 500 kVA single & three-phase air/oil-cooled stabilizers for machinery and IT loads.",
     ],
     [
       "/products/$slug",
       "inverters",
       "Inverters & DC Chargers",
-      "Pure sine wave inverters (1â€“5 kVA) from Genus & Luminous, plus Stallion DSP battery chargers.",
+      "Pure sine wave inverters (1–5 kVA) from Genus & Luminous, plus Stallion DSP battery chargers.",
     ],
     [
       "/solutions/$slug",
       "data-center-industrial",
       "Data Centre & Industrial",
-      "Vertiv EXL S1 (300â€“1200 kW), Trinergy Cube, server racks, and LV/HT electrical turnkey projects.",
+      "Vertiv EXL S1 (300–1200 kW), Trinergy Cube, server racks, and LV/HT electrical turnkey projects.",
     ],
     [
       "/services/$slug",
       "ups-hire",
-      "1â€“500 kVA UPS Hire & AMC",
+      "1–500 kVA UPS Hire & AMC",
       "Temporary UPS rental for events & outages, plus 24/7 breakdown support and remote monitoring.",
     ],
   ] as const;
@@ -367,7 +367,7 @@ function Index() {
               From Site Study to 24/7 Support
             </h2>
             <p className="mt-3 text-muted-foreground">
-              We go beyond selling equipmentâ€”guiding every installation from initial site study to
+              We go beyond selling equipment—guiding every installation from initial site study to
               ongoing maintenance and monitoring.
             </p>
           </div>
@@ -531,37 +531,37 @@ export const reviews = [
     quote:
       "Powerforce sized and commissioned our 60 kVA online UPS and battery bank on schedule. Zero downtime during peak summer grid fluctuations.",
     name: "Rajesh Patel",
-    role: "IT Infrastructure Lead Â· Ahmedabad",
+    role: "IT Infrastructure Lead · Ahmedabad",
   },
   {
     quote:
       "Their servo stabilizer and AMC support have kept our CNC production line running smoothly. Rapid engineer response whenever we need a checkup.",
     name: "Nitin Desai",
-    role: "Plant Operations Â· Vadodara",
+    role: "Plant Operations · Vadodara",
   },
   {
     quote:
       "Dependable backup for our diagnostic imaging and lab equipment. The team handles everything from battery monitoring to annual maintenance.",
     name: "Dr. Meera Shah",
-    role: "Diagnostic Centre Director Â· Surat",
+    role: "Diagnostic Centre Director · Surat",
   },
   {
     quote:
       "We hired a 200 kVA UPS setup for our annual corporate summit. Delivery, battery bank configuration, and decommissioning were completely seamless.",
     name: "Kiran Joshi",
-    role: "Facilities Manager Â· Gandhinagar",
+    role: "Facilities Manager · Gandhinagar",
   },
   {
     quote:
       "Exide SMF batteries and Hitachi UPS units supplied by Powerforce have outperformed our previous setup with consistent backup times.",
     name: "Suresh Nair",
-    role: "Branch Operations Â· Rajkot",
+    role: "Branch Operations · Rajkot",
   },
   {
     quote:
       "Their engineering team conducted a thorough power audit and installed an isolation transformer that eliminated our recurring PLC faults.",
     name: "Amitabh Kulkarni",
-    role: "Automation Head Â· Bharuch",
+    role: "Automation Head · Bharuch",
   },
 ];
 
@@ -627,7 +627,7 @@ export function ReviewsCarousel({
                         ))}
                       </div>
                       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                        â€œ{r.quote}â€
+                        &ldquo;{r.quote}&rdquo;
                       </p>
                     </div>
                     <div className="mt-5 border-t pt-4">
@@ -653,3 +653,6 @@ export function ReviewsCarousel({
     </section>
   );
 }
+
+
+

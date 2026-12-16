@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { Page, card, productDetails, productImages, products, slugify } from "../components/site";
 import { ReviewsCarousel } from "./index";
+import { QuoteForm } from "./quote";
 import { productSpecs } from "../lib/product-specs";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -39,8 +40,8 @@ function ProductDetailPage() {
         </Link>
       </div>
 
-      <div className="grid items-start gap-8 lg:grid-cols-3">
-        <div className={`${card} space-y-5 lg:col-span-2`}>
+      <div className="grid items-start gap-8 lg:grid-cols-2">
+        <div className={`${card} space-y-5`}>
           <div className="h-72 w-full overflow-hidden rounded-xl bg-gradient-to-b from-[#d6dadb] via-[#e2e5e7] to-[#eceeef] md:h-80">
             <img
               src={image}
@@ -66,46 +67,7 @@ function ProductDetailPage() {
         </div>
 
         <div className="space-y-6">
-          <div className={`${card} bg-emerald-50/50`}>
-            <h3 className="text-lg font-bold text-foreground">Get a {title} quote</h3>
-            <p className="mt-1 text-xs text-muted-foreground">We will call you back.</p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                window.location.href = "/quote";
-              }}
-              className="mt-4 space-y-3"
-            >
-              <input
-                type="text"
-                required
-                placeholder="Your Name"
-                className="w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-primary"
-              />
-              <input
-                type="tel"
-                required
-                placeholder="Phone Number"
-                className="w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-primary"
-              />
-              <input
-                type="text"
-                placeholder="Model or capacity needed (kVA / Ah)"
-                className="w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-primary"
-              />
-              <input
-                type="text"
-                placeholder="Quantity"
-                className="w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none focus:border-primary"
-              />
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
-              >
-                Request a call back <ArrowRight className="h-4 w-4" />
-              </button>
-            </form>
-          </div>
+          <QuoteForm />
 
           {detail?.highlights && (
             <div className={card}>
@@ -332,7 +294,7 @@ function ProductDetailPage() {
             <Link
               key={sSlug}
               to="/services/$slug"
-              params={{ slug: sSlug }}
+              params={{ slug: sSlug ?? "" }}
               className={`${card} block p-5`}
             >
               <div className="font-semibold text-foreground">{sTitle}</div>
@@ -349,31 +311,46 @@ function ProductDetailPage() {
 
       {/* Product FAQs */}
       <div className="mt-12">
-        <h2 className="text-2xl font-bold text-foreground">Questions about {title}</h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {[
-            [
-              `Which ${title} capacity is right for my site?`,
-              "It depends on your connected load and required backup time. Share your equipment list and our engineers will size it accurately.",
-            ],
-            [
-              "Do you handle installation and commissioning?",
-              "Yes. Our field team delivers, installs, cables, and load-tests the system across Gujarat and India.",
-            ],
-            [
-              "Do you offer an Annual Maintenance Contract (AMC)?",
-              "Yes. We provide preventive and comprehensive AMC plans with 24/7 breakdown support.",
-            ],
-            [
-              "Can I get a site survey before ordering?",
-              "Yes, our Ahmedabad engineering desk arranges on-site load and earthing studies before final sizing.",
-            ],
-          ].map(([q, a]) => (
-            <div key={q} className={`${card} p-5`}>
-              <h3 className="font-semibold text-foreground">{q}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{a}</p>
-            </div>
-          ))}
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-center text-2xl font-bold text-foreground md:text-3xl">
+            Questions about {title}
+          </h2>
+          <p className="mt-2 text-center text-sm text-muted-foreground">
+            Quick answers about {title} sizing, installation, batteries, and AMC support.
+          </p>
+          <div className="mt-8 space-y-3">
+            {[
+              [
+                `Which ${title} capacity is right for my site?`,
+                "It depends on your connected load and required backup time. Share your equipment list and our engineers will size it accurately.",
+              ],
+              [
+                "Do you handle installation and commissioning?",
+                "Yes. Our field team delivers, installs, cables, and load-tests the system across Gujarat and India.",
+              ],
+              [
+                "Do you offer an Annual Maintenance Contract (AMC)?",
+                "Yes. We provide preventive and comprehensive AMC plans with 24/7 breakdown support.",
+              ],
+              [
+                "Can I get a site survey before ordering?",
+                "Yes, our Ahmedabad engineering desk arranges on-site load and earthing studies before final sizing.",
+              ],
+            ].map(([q, a]) => (
+              <details
+                key={q}
+                className="group rounded-2xl border bg-slate-50/60 px-6 py-4 open:bg-white open:shadow-sm"
+              >
+                <summary className="cursor-pointer list-none font-semibold text-foreground">
+                  <span className="flex items-center justify-between gap-4">
+                    <span>{q}</span>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-180" />
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
 
