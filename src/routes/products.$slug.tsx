@@ -24,31 +24,8 @@ function ProductDetailPage() {
 
   return (
     <Page title={title}>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="text-xs text-muted-foreground">
-          <Link to="/" className="hover:text-primary hover:underline">Home</Link>
-          {" / "}
-          <Link to="/products" className="hover:text-primary hover:underline">Products</Link>
-          {" / "}
-          <span className="font-medium text-foreground">{title}</span>
-        </div>
-        <Link
-          to="/products"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" /> Back to all products
-        </Link>
-      </div>
-
-      <div className="grid items-start gap-8 lg:grid-cols-2">
+      <div className="-mt-14 grid items-start gap-8 lg:grid-cols-2">
         <div className={`${card} space-y-5`}>
-          <div className="h-72 w-full overflow-hidden rounded-xl bg-gradient-to-b from-[#d6dadb] via-[#e2e5e7] to-[#eceeef] md:h-80">
-            <img
-              src={image}
-              alt={title}
-              className="mx-auto h-full w-auto object-contain [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
-            />
-          </div>
           <h2 className="text-2xl font-bold text-foreground">Overview &amp; Applications</h2>
           <p className="leading-relaxed text-muted-foreground">
             {detail?.summary ??
@@ -64,15 +41,10 @@ function ProductDetailPage() {
               <p className="mt-1 text-sm text-muted-foreground">{detail.applications}</p>
             </div>
           )}
-        </div>
-
-        <div className="space-y-6">
-          <QuoteForm />
-
           {detail?.highlights && (
-            <div className={card}>
-              <h3 className="text-lg font-bold text-foreground">Key Highlights</h3>
-              <ul className="mt-3 space-y-2.5 text-sm text-muted-foreground">
+            <div>
+              <h3 className="font-semibold text-foreground">Key Highlights</h3>
+              <ul className="mt-2 space-y-2 text-sm text-muted-foreground">
                 {detail.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
@@ -82,6 +54,10 @@ function ProductDetailPage() {
               </ul>
             </div>
           )}
+        </div>
+
+        <div className="space-y-6">
+          <QuoteForm />
         </div>
       </div>
 
@@ -220,23 +196,80 @@ function ProductDetailPage() {
       )}
 
       {/* 4-Step Selection Guide */}
-      <div className="mt-12 rounded-2xl border bg-slate-50/70 p-6 md:p-8">
+      <div className="mt-14">
         <h2 className="text-2xl font-bold text-foreground">Which {title} do I need?</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-1 text-sm text-muted-foreground">
+          Follow these 4 steps to size your {title} system accurately.
+        </p>
+
+        <div className="relative mt-10 grid gap-8 md:grid-cols-2 md:gap-16">
+          {/* Desktop flow arrows: 01 -> 02 (top), 02 -> 03 (right), 04 <- 03 (bottom) */}
+          <svg
+            viewBox="0 0 64 20"
+            className="pointer-events-none absolute top-1/4 left-1/2 hidden h-5 w-14 -translate-x-1/2 -translate-y-1/2 text-primary/50 md:block"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 10h56m-8-7 8 7-8 7" />
+          </svg>
+          <svg
+            viewBox="0 0 20 64"
+            className="pointer-events-none absolute top-1/2 right-1/4 hidden h-14 w-5 translate-x-1/2 -translate-y-1/2 text-primary/50 md:block"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 2v56m-7-8 7 8 7-8" />
+          </svg>
+          <svg
+            viewBox="0 0 64 20"
+            className="pointer-events-none absolute bottom-1/4 left-1/2 hidden h-5 w-14 -translate-x-1/2 translate-y-1/2 text-primary/50 md:block"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M62 10H6m8-7-8 7 8 7" />
+          </svg>
+
           {[
-            ["1", "List your equipment", "Note every critical device or machine that needs protection."],
-            ["2", "Add up the load", "Total the running watts or kVA with 20–30% headroom."],
-            ["3", "Choose backup time", "Decide how many minutes or hours of runtime you need."],
-            ["4", "Send it to us", "Our engineers confirm the right model, battery bank, and price."],
-          ].map(([num, stepTitle, stepDesc]) => (
-            <div key={num}>
-              <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
-                {num}
+            ["01", "List your equipment", "Note every critical device or machine that needs protection."],
+            ["02", "Add up the load", "Total the running watts or kVA with 20–30% headroom."],
+            ["03", "Choose backup time", "Decide how many minutes or hours of runtime you need."],
+            ["04", "Send it to us", "Our engineers confirm the right model, battery bank, and price."],
+          ].map(([num, stepTitle, stepDesc], idx) => {
+            const orderClass =
+              idx === 0
+                ? "md:order-1"
+                : idx === 1
+                  ? "md:order-2"
+                  : idx === 2
+                    ? "md:order-4"
+                    : "md:order-3";
+            return (
+              <div
+                key={num}
+                className={`${card} ${orderClass} flex items-start gap-4 p-7`}
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-white text-sm font-bold text-primary shadow-sm">
+                  {num}
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-foreground">{stepTitle}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{stepDesc}</p>
+                </div>
               </div>
-              <h3 className="font-semibold text-foreground">{stepTitle}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{stepDesc}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
