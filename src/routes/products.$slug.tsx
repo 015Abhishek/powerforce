@@ -23,9 +23,9 @@ function ProductDetailPage() {
   const image = productImages[slug] ?? "/products/online-ups.jpg";
 
   return (
-    <Page title={title}>
-      <div className="-mt-14 grid items-start gap-8 lg:grid-cols-2">
-        <div className={`${card} space-y-5`}>
+    <Page>
+      <div className="grid items-start gap-10 lg:grid-cols-2">
+        <div className="space-y-5 pt-8">
           <h2 className="text-2xl font-bold text-foreground">Overview &amp; Applications</h2>
           <p className="leading-relaxed text-muted-foreground">
             {detail?.summary ??
@@ -62,7 +62,7 @@ function ProductDetailPage() {
       </div>
 
       {/* Product Angles / Views */}
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {["Front View", "Rear Panel", "Model & Display", "Site Installation"].map((view) => (
           <div key={view} className="overflow-hidden rounded-xl border bg-white p-3 shadow-sm">
             <div className="h-32 w-full overflow-hidden rounded-lg bg-gradient-to-b from-[#d6dadb] via-[#e2e5e7] to-[#eceeef]">
@@ -79,7 +79,7 @@ function ProductDetailPage() {
 
       {/* Models We Supply */}
       {productSpecs[slug] && (
-        <div className="mt-12">
+        <div className="mt-20">
           <h2 className="text-2xl font-bold text-foreground">{title} models we supply</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Available capacities and configurations engineered for your site.
@@ -119,7 +119,7 @@ function ProductDetailPage() {
 
       {/* Full-Width Specification Table */}
       {productSpecs[slug] && (
-        <div className="mt-10">
+        <div className="mt-20">
           <h2 className="mb-4 text-2xl font-bold text-foreground">Specification</h2>
           <div className="overflow-x-auto rounded-2xl border border-slate-900 bg-white shadow-sm">
             <table className="w-full border-collapse text-left text-xs sm:text-sm">
@@ -196,7 +196,7 @@ function ProductDetailPage() {
       )}
 
       {/* 4-Step Selection Guide */}
-      <div className="mt-14">
+      <div className="mt-20">
         <h2 className="text-2xl font-bold text-foreground">Which {title} do I need?</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Follow these 4 steps to size your {title} system accurately.
@@ -273,30 +273,8 @@ function ProductDetailPage() {
         </div>
       </div>
 
-      {/* Where It Is Used */}
-      <div className="mt-12">
-        <h2 className="text-2xl font-bold text-foreground">Where {title} is used</h2>
-        <div className="mt-5 grid gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
-          {[
-            "Offices & IT",
-            "Server Rooms",
-            "Factories",
-            "Healthcare",
-            "Banks",
-            "Data Centres",
-          ].map((place) => (
-            <div
-              key={place}
-              className="rounded-xl border bg-white px-4 py-4 text-center text-sm font-medium text-foreground shadow-sm"
-            >
-              {place}
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Technical Datasheet & Consultation Banner */}
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-primary px-6 py-7 text-primary-foreground md:px-8">
+      <div className="mt-20 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-primary px-6 py-8 text-primary-foreground md:px-8">
         <div>
           <h3 className="text-xl font-bold">Want the full technical details?</h3>
           <p className="mt-1 text-sm text-primary-foreground/85">
@@ -312,7 +290,7 @@ function ProductDetailPage() {
       </div>
 
       {/* Support for Your Product */}
-      <div className="mt-12">
+      <div className="mt-20">
         <h2 className="text-2xl font-bold text-foreground">Support for your {title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">Related services and lifecycle support</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -337,13 +315,51 @@ function ProductDetailPage() {
         </div>
       </div>
 
+      {/* Related Products */}
+      <div className="mt-20">
+        <h2 className="text-2xl font-bold text-foreground">Related Products</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {products
+            .filter((p) => slugify(p) !== slug)
+            .slice(0, 4)
+            .map((p) => {
+              const pSlug = slugify(p);
+              const pImg = productImages[pSlug] ?? "/products/online-ups.jpg";
+              const pCat = productDetails[pSlug]?.category ?? "Power Equipment";
+              return (
+                <Link
+                  key={p}
+                  to="/products/$slug"
+                  params={{ slug: pSlug }}
+                  className={`${card} flex flex-col justify-between p-4`}
+                >
+                  <div>
+                    <div className="h-36 w-full overflow-hidden rounded-xl bg-gradient-to-b from-[#d6dadb] via-[#e2e5e7] to-[#eceeef]">
+                      <img
+                        src={pImg}
+                        alt={p}
+                        loading="lazy"
+                        className="mx-auto h-full w-auto object-contain [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+                      />
+                    </div>
+                    <h3 className="mt-3 font-semibold text-foreground">{p}</h3>
+                  </div>
+                  <p className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                    View product <ArrowRight className="h-3.5 w-3.5" />
+                  </p>
+                </Link>
+              );
+            })}
+        </div>
+      </div>
+
       {/* Customer Testimonial */}
-      <div className="mt-12 overflow-hidden rounded-2xl border">
-        <ReviewsCarousel title="Customer who chose us" />
+      <div className="mt-20">
+        <ReviewsCarousel title="Customer who chose us" embedded />
       </div>
 
       {/* Product FAQs */}
-      <div className="mt-12">
+      <div className="mt-20">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-center text-2xl font-bold text-foreground md:text-3xl">
             Questions about {title}
@@ -387,43 +403,6 @@ function ProductDetailPage() {
         </div>
       </div>
 
-      {/* Related Products */}
-      <div className="mt-14">
-        <h2 className="text-2xl font-bold text-foreground">Related Products</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {products
-            .filter((p) => slugify(p) !== slug)
-            .slice(0, 4)
-            .map((p) => {
-              const pSlug = slugify(p);
-              const pImg = productImages[pSlug] ?? "/products/online-ups.jpg";
-              const pCat = productDetails[pSlug]?.category ?? "Power Equipment";
-              return (
-                <Link
-                  key={p}
-                  to="/products/$slug"
-                  params={{ slug: pSlug }}
-                  className={`${card} flex flex-col justify-between p-4`}
-                >
-                  <div>
-                    <div className="h-36 w-full overflow-hidden rounded-xl bg-gradient-to-b from-[#d6dadb] via-[#e2e5e7] to-[#eceeef]">
-                      <img
-                        src={pImg}
-                        alt={p}
-                        loading="lazy"
-                        className="mx-auto h-full w-auto object-contain [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
-                      />
-                    </div>
-                    <h3 className="mt-3 font-semibold text-foreground">{p}</h3>
-                  </div>
-                  <p className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                    View product <ArrowRight className="h-3.5 w-3.5" />
-                  </p>
-                </Link>
-              );
-            })}
-        </div>
-      </div>
     </Page>
   );
 }

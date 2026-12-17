@@ -726,16 +726,18 @@ export function Footer() {
   );
 }
 
-export function Page({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
+export function Page({ title, sub, children }: { title?: string; sub?: string; children: ReactNode }) {
   return (
     <>
-      <section className="bg-gradient-to-br from-sky-50 via-blue-50/40 to-white px-6 pt-36 pb-6">
-        <div className="mx-auto max-w-6xl">
-          <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">{title}</h1>
-          {sub && <p className="mt-3 max-w-2xl text-base text-muted-foreground md:text-lg">{sub}</p>}
-        </div>
-      </section>
-      <section className="px-6 py-14">
+      {title && (
+        <section className="px-6 pt-36 pb-6">
+          <div className="mx-auto max-w-6xl">
+            <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">{title}</h1>
+            {sub && <p className="mt-3 max-w-2xl text-base text-muted-foreground md:text-lg">{sub}</p>}
+          </div>
+        </section>
+      )}
+      <section className={`px-6 ${title ? "py-14" : "pt-44 pb-14"}`}>
         <div className="mx-auto max-w-6xl">{children}</div>
       </section>
     </>
